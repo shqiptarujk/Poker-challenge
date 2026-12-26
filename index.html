@@ -1,0 +1,1709 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <title>Poker Challenge +10%</title>
+
+  <!-- iPhone / iOS Standalone App Meta -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Poker +10%" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#F2F2F7" />
+  <meta name="format-detection" content="telephone=no" />
+
+  <!-- App Icons -->
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+  <link rel="icon" type="image/png" href="data:image/png;base64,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" />
+
+  <style>
+    :root {
+      --bg: #F2F2F7;
+      --surface: #FFFFFF;
+      --surface-secondary: #F5F6FA;
+      --surface-green: #EAF9EE;
+      --border: rgba(60, 60, 67, 0.10);
+      --border-strong: rgba(60, 60, 67, 0.16);
+      --text-primary: #1C1C1E;
+      --text-secondary: #6C6C70;
+      --text-tertiary: #8E8E93;
+      --ios-blue: #007AFF;
+      --ios-blue-active: #0062CC;
+      --ios-blue-soft: #E5F1FF;
+      --ios-green: #28B446;
+      --ios-green-bright: #34C759;
+      --ios-green-soft: #E8F8ED;
+      --ios-orange: #F08A00;
+      --ios-purple: #5856D6;
+      --ios-red: #FF3B30;
+      --ios-red-soft: #FFEBE9;
+      --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.045), 0 1px 2px rgba(0, 0, 0, 0.03);
+      --shadow-focus: 0 4px 18px rgba(0, 122, 255, 0.08), 0 1px 3px rgba(0, 0, 0, 0.04);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      min-height: 100%;
+      overscroll-behavior-y: none;
+    }
+
+    button, input, textarea {
+      font-family: inherit;
+    }
+
+    .app-shell {
+      max-width: 540px;
+      margin: 0 auto;
+      min-height: 100vh;
+      padding-bottom: calc(36px + env(safe-area-inset-bottom));
+    }
+
+    /* Sticky iOS Frosted Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(242, 242, 247, 0.86);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      backdrop-filter: saturate(180%) blur(20px);
+      padding: calc(14px + env(safe-area-inset-top)) 16px 12px 16px;
+      border-bottom: 1px solid rgba(60, 60, 67, 0.08);
+    }
+
+    .header-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .subtitle {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-bottom: 2px;
+      letter-spacing: -0.01em;
+    }
+
+    .title {
+      margin: 0;
+      font-size: 25px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      color: var(--text-primary);
+    }
+
+    .title-accent {
+      color: var(--ios-green);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+      margin-top: 4px;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--ios-green-bright);
+      flex-shrink: 0;
+    }
+
+    .status-dot.warn {
+      background: var(--ios-orange);
+    }
+
+    /* iOS Segmented Control */
+    .segmented {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: rgba(118, 118, 128, 0.12);
+      border-radius: 11px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .seg-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 7px 6px;
+      border-radius: 8.5px;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .seg-btn.active {
+      background: var(--surface);
+      color: var(--text-primary);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.10), 0 0.5px 1px rgba(0, 0, 0, 0.06);
+    }
+
+    /* Main Content */
+    .content {
+      padding: 16px;
+    }
+
+    .view {
+      display: none;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-card);
+      border: 1px solid rgba(60, 60, 67, 0.05);
+      margin-bottom: 16px;
+    }
+
+    .card-focus {
+      border: 1.5px solid rgba(0, 122, 255, 0.28);
+      box-shadow: var(--shadow-focus);
+    }
+
+    /* Bankroll Summary Card */
+    .bankroll-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .bankroll-label {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+    }
+
+    .bankroll-value {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      color: var(--text-primary);
+    }
+
+    .bankroll-meta {
+      text-align: right;
+    }
+
+    .bankroll-pct {
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--ios-green);
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+
+    .bankroll-days {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+      font-weight: 500;
+    }
+
+    .progress-track {
+      height: 8px;
+      border-radius: 999px;
+      background: #E9E9EE;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #34C759 0%, #24AE48 100%);
+      width: 0%;
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Active Day Card */
+    .focus-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .focus-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    .badge-blue {
+      background: var(--ios-blue-soft);
+      color: var(--ios-blue);
+    }
+
+    .badge-green {
+      background: var(--ios-green-soft);
+      color: var(--ios-green);
+    }
+
+    .focus-day-title {
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .focus-hint {
+      font-size: 13px;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .metric-box {
+      background: var(--surface-secondary);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      border: 1px solid rgba(60, 60, 67, 0.04);
+    }
+
+    .metric-box.goal {
+      background: var(--surface-green);
+      border-color: rgba(40, 180, 70, 0.22);
+    }
+
+    .metric-label {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+    }
+
+    .metric-box.goal .metric-label {
+      color: #218C3A;
+    }
+
+    .metric-val {
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .metric-val.green { color: var(--ios-green); }
+    .metric-val.orange { color: var(--ios-orange); }
+    .metric-val.purple { color: var(--ios-purple); }
+
+    /* Buttons */
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      font-size: 15.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.1s ease, background 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.985);
+    }
+
+    .btn-primary {
+      background: var(--ios-blue);
+      color: #FFFFFF;
+      box-shadow: 0 2px 8px rgba(0, 122, 255, 0.25);
+    }
+
+    .btn-primary:active {
+      background: var(--ios-blue-active);
+    }
+
+    .btn-secondary {
+      background: var(--surface-secondary);
+      color: var(--ios-blue);
+      margin-top: 9px;
+    }
+
+    .btn-danger {
+      background: var(--ios-red-soft);
+      color: var(--ios-red);
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+    }
+
+    /* Section Headers */
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin: 20px 2px 10px 2px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .section-count {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .filter-bar {
+      margin-bottom: 12px;
+    }
+
+    /* Day List Cards */
+    .day-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .day-card {
+      background: var(--surface);
+      border-radius: 16px;
+      padding: 14px 14px 12px 14px;
+      box-shadow: var(--shadow-card);
+      border: 1px solid rgba(60, 60, 67, 0.05);
+      transition: border-color 0.2s ease, opacity 0.2s ease;
+    }
+
+    .day-card.is-active {
+      border: 1.5px solid rgba(0, 122, 255, 0.35);
+    }
+
+    .day-card.is-done {
+      background: #FAFCFB;
+      border-color: rgba(40, 180, 70, 0.22);
+    }
+
+    .day-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 11px;
+    }
+
+    .day-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .check-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid #C7C7CC;
+      background: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      padding: 0;
+      transition: all 0.16s ease;
+    }
+
+    .check-btn.checked {
+      background: var(--ios-green-bright);
+      border-color: var(--ios-green-bright);
+      color: #FFFFFF;
+    }
+
+    .day-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .day-name {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .day-date {
+      font-size: 12px;
+      color: var(--text-tertiary);
+      font-weight: 500;
+    }
+
+    .edit-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: none;
+      background: var(--surface-secondary);
+      color: var(--ios-blue);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .edit-btn:active {
+      background: var(--ios-blue-soft);
+    }
+
+    .day-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      background: var(--surface-secondary);
+      border-radius: 12px;
+      padding: 9px 8px;
+    }
+
+    .mini-stat {
+      text-align: center;
+    }
+
+    .mini-label {
+      font-size: 11px;
+      color: var(--text-secondary);
+      margin-bottom: 2px;
+      font-weight: 500;
+    }
+
+    .mini-val {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+    }
+
+    .mini-val.green { color: var(--ios-green); }
+    .mini-val.orange { color: var(--ios-orange); }
+    .mini-val.purple { color: var(--ios-purple); }
+
+    .day-extra {
+      margin-top: 9px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(60, 60, 67, 0.07);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+
+    .day-actual {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .diff-pos { color: var(--ios-green); }
+    .diff-neg { color: var(--ios-red); }
+
+    .day-note {
+      color: var(--text-secondary);
+      line-height: 1.35;
+      word-break: break-word;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 20px;
+      color: var(--text-secondary);
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      font-size: 14.5px;
+    }
+
+    /* Statistics View */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border-radius: 16px;
+      padding: 15px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .kpi-label {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+
+    .kpi-value {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .milestone-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .milestone-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--surface-secondary);
+    }
+
+    .milestone-item.reached {
+      background: var(--ios-green-soft);
+    }
+
+    .milestone-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .milestone-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      background: #E2E2E8;
+      color: var(--text-secondary);
+    }
+
+    .milestone-item.reached .milestone-icon {
+      background: var(--ios-green-bright);
+      color: #FFFFFF;
+    }
+
+    .milestone-amount {
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .milestone-day {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .log-item {
+      padding: 11px 0;
+      border-bottom: 1px solid rgba(60, 60, 67, 0.08);
+    }
+
+    .log-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .log-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 3px;
+    }
+
+    /* Settings View */
+    .guide-steps {
+      margin: 10px 0 0 0;
+      padding-left: 18px;
+      color: var(--text-secondary);
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    .guide-steps li {
+      margin-bottom: 6px;
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    /* iOS Bottom Sheet Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.38);
+      -webkit-backdrop-filter: blur(4px);
+      backdrop-filter: blur(4px);
+      z-index: 60;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .sheet {
+      width: 100%;
+      max-width: 540px;
+      background: var(--surface);
+      border-radius: 22px 22px 0 0;
+      padding: 10px 18px calc(22px + env(safe-area-inset-bottom)) 18px;
+      box-shadow: 0 -8px 32px rgba(0, 0, 0, 0.16);
+      animation: slideUp 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+
+    .sheet-handle {
+      width: 38px;
+      height: 5px;
+      border-radius: 999px;
+      background: #D1D1D6;
+      margin: 0 auto 14px auto;
+    }
+
+    .sheet-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .sheet-title {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 700;
+    }
+
+    .close-btn {
+      border: none;
+      background: var(--surface-secondary);
+      color: var(--text-secondary);
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .input, .textarea {
+      width: 100%;
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 12px 13px;
+      font-size: 16px; /* Prevents iOS zoom on focus */
+      background: var(--surface-secondary);
+      color: var(--text-primary);
+      outline: none;
+    }
+
+    .input:focus, .textarea:focus {
+      border-color: var(--ios-blue);
+      background: #FFFFFF;
+    }
+
+    .textarea {
+      min-height: 84px;
+      resize: vertical;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface-secondary);
+      padding: 12px 14px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+    }
+
+    .toggle-label {
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    /* iOS Switch */
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 50px;
+      height: 30px;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background-color: #D1D1D6;
+      transition: 0.2s;
+      border-radius: 999px;
+    }
+
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 26px;
+      width: 26px;
+      left: 2px;
+      bottom: 2px;
+      background-color: white;
+      transition: 0.2s;
+      border-radius: 50%;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    }
+
+    .switch input:checked + .slider {
+      background-color: var(--ios-green-bright);
+    }
+
+    .switch input:checked + .slider:before {
+      transform: translateX(20px);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(22px + env(safe-area-inset-bottom));
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(28, 28, 30, 0.92);
+      color: #FFFFFF;
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 90;
+      white-space: nowrap;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="header">
+      <div class="header-top">
+        <div>
+          <div class="subtitle">500 € → 100.000 €</div>
+          <h1 class="title">Poker Challenge <span class="title-accent">+10%</span></h1>
+        </div>
+        <div class="status-pill" id="storageBadge">
+          <span class="status-dot" id="storageDot"></span>
+          <span id="storageText">Gemmes lokalt</span>
+        </div>
+      </div>
+
+      <nav class="segmented" role="tablist" aria-label="Navigation">
+        <button class="seg-btn active" data-tab="overview" role="tab" aria-selected="true">Oversigt</button>
+        <button class="seg-btn" data-tab="stats" role="tab" aria-selected="false">Statistik</button>
+        <button class="seg-btn" data-tab="settings" role="tab" aria-selected="false">Indstillinger</button>
+      </nav>
+    </header>
+
+    <main class="content">
+      <!-- TAB 1: OVERSIGT -->
+      <section id="view-overview" class="view active">
+        <div class="card">
+          <div class="bankroll-row">
+            <div>
+              <div class="bankroll-label">Aktuel bankroll</div>
+              <div class="bankroll-value" id="currentBankroll">500 €</div>
+            </div>
+            <div class="bankroll-meta">
+              <div class="bankroll-pct" id="progressPct">0,0%</div>
+              <div class="bankroll-days" id="progressDays">0 / 56 dage</div>
+            </div>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </div>
+
+        <div id="activeDayContainer"></div>
+
+        <div class="section-header">
+          <h2 class="section-title">Alle dage</h2>
+          <span class="section-count" id="daysCountLabel">56 dage</span>
+        </div>
+
+        <div class="segmented filter-bar" role="tablist" aria-label="Filter dage">
+          <button class="seg-btn active" data-filter="all">Alle</button>
+          <button class="seg-btn" data-filter="remaining">Tilbage</button>
+          <button class="seg-btn" data-filter="done">Færdige</button>
+        </div>
+
+        <div class="day-list" id="dayList"></div>
+      </section>
+
+      <!-- TAB 2: STATISTIK -->
+      <section id="view-stats" class="view">
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Gennemførte dage</div>
+            <div class="kpi-value" id="statDone">0 / 56</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Dage tilbage</div>
+            <div class="kpi-value" id="statRemaining">56</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Samlet gevinst</div>
+            <div class="kpi-value" id="statProfit" style="color: var(--ios-green);">+0 €</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Nuværende streak</div>
+            <div class="kpi-value" id="statStreak">0 dage</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="section-title" style="margin-bottom: 12px;">Milepæle</h2>
+          <div class="milestone-list" id="milestoneList"></div>
+        </div>
+
+        <div class="card">
+          <h2 class="section-title" style="margin-bottom: 6px;">Sessionslog</h2>
+          <div id="sessionLog"></div>
+        </div>
+      </section>
+
+      <!-- TAB 3: INDSTILLINGER -->
+      <section id="view-settings" class="view">
+        <div class="card">
+          <h2 class="section-title" style="margin-bottom: 6px;">Gem som iPhone-app</h2>
+          <p style="margin: 0; font-size: 14px; color: var(--text-secondary); line-height: 1.45;">
+            Når siden er åben i Safari på din iPhone:
+          </p>
+          <ol class="guide-steps">
+            <li>Tryk på <strong>Del</strong>-knappen nederst i midten af Safari.</li>
+            <li>Scroll ned og vælg <strong>Føj til hjemmeskærm</strong>.</li>
+            <li>Tryk på <strong>Tilføj</strong> – nu åbner den i fuld skærm som en rigtig app.</li>
+          </ol>
+        </div>
+
+        <div class="card">
+          <h2 class="section-title" style="margin-bottom: 6px;">Sikkerhedskopi</h2>
+          <p style="margin: 0; font-size: 14px; color: var(--text-secondary); line-height: 1.45;">
+            Dine registreringer gemmes automatisk lokalt på din telefon. Eksportér en backup, hvis du skifter telefon eller vil have en ekstra kopi.
+          </p>
+          <div class="btn-row">
+            <button class="btn btn-outline" id="exportBtn">Eksportér backup</button>
+            <button class="btn btn-outline" id="importBtn">Importér backup</button>
+          </div>
+          <input type="file" id="importFile" accept="application/json" style="display: none;" />
+        </div>
+
+        <div class="card">
+          <h2 class="section-title" style="margin-bottom: 6px;">Nulstil challenge</h2>
+          <p style="margin: 0 0 14px 0; font-size: 14px; color: var(--text-secondary); line-height: 1.45;">
+            Sletter alle gennemførte dage, resultater og noter og starter forfra på Dag 1 (500 €).
+          </p>
+          <button class="btn btn-danger" id="resetBtn">Nulstil alle data</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- BOTTOM SHEET MODAL: LOG RESULTAT / NOTE -->
+  <div class="modal-backdrop" id="editModal" aria-hidden="true">
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <h3 class="sheet-title" id="modalTitle">Log Dag 1</h3>
+        <button class="close-btn" id="closeModalBtn" aria-label="Luk">&times;</button>
+      </div>
+
+      <div class="metrics-grid" id="modalSummary" style="margin-bottom: 14px;"></div>
+
+      <div class="toggle-row">
+        <span class="toggle-label">Markér som gennemført</span>
+        <label class="switch">
+          <input type="checkbox" id="modalDoneToggle" />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="field">
+        <label for="modalActualInput">Faktisk slut-bankroll i € (valgfrit)</label>
+        <input type="number" inputmode="decimal" step="1" class="input" id="modalActualInput" placeholder="F.eks. 550" />
+      </div>
+
+      <div class="field">
+        <label for="modalDateInput">Dato</label>
+        <input type="date" class="input" id="modalDateInput" />
+      </div>
+
+      <div class="field">
+        <label for="modalNoteInput">Note (valgfrit)</label>
+        <textarea class="textarea" id="modalNoteInput" placeholder="F.eks. bordtype, spilletid, fokus eller nøglehænder..."></textarea>
+      </div>
+
+      <button class="btn btn-primary" id="saveModalBtn">Gem ændringer</button>
+      <button class="btn btn-secondary" id="cancelModalBtn">Annuller</button>
+    </div>
+  </div>
+
+  <!-- CONFIRM RESET MODAL -->
+  <div class="modal-backdrop" id="resetModal" aria-hidden="true">
+    <div class="sheet" role="dialog" aria-modal="true">
+      <div class="sheet-handle"></div>
+      <h3 class="sheet-title" style="margin-bottom: 8px;">Nulstil hele challengen?</h3>
+      <p style="margin: 0 0 18px 0; font-size: 14.5px; color: var(--text-secondary); line-height: 1.45;">
+        Er du sikker på, at du vil slette alle gemte dage, resultater og noter? Dette kan ikke fortrydes.
+      </p>
+      <button class="btn btn-danger" id="confirmResetBtn">Ja, nulstil alt</button>
+      <button class="btn btn-secondary" id="cancelResetBtn">Behold mine data</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const STORAGE_KEY = "poker_challenge_500_100k_v2";
+      const IDB_NAME = "PokerChallengeDB";
+      const IDB_STORE = "state";
+      const START_BANKROLL = 500;
+      const TARGET_BANKROLL = 100000;
+
+      // Round to nearest 0 or 5
+      function round5(value) {
+        return Math.round(value / 5) * 5;
+      }
+
+      // Generate exact 56-day schedule from 500 € to 100.000 € (all values end in 0 or 5)
+      function buildSchedule() {
+        const list = [];
+        let current = START_BANKROLL;
+        let day = 1;
+        while (current < TARGET_BANKROLL && day <= 100) {
+          let target = round5(current * 1.10);
+          if (target > TARGET_BANKROLL) target = TARGET_BANKROLL;
+          const stake = round5(current * 0.025);
+          const bonus = round5(current * 0.0125);
+          list.push({
+            day: day,
+            start: current,
+            target: target,
+            stake: stake,
+            bonus: bonus
+          });
+          current = target;
+          day += 1;
+        }
+        return list;
+      }
+
+      const SCHEDULE = buildSchedule();
+      const TOTAL_DAYS = SCHEDULE.length;
+
+      // Format numbers in Danish format
+      const eurFormatter = new Intl.NumberFormat("da-DK", { maximumFractionDigits: 0 });
+      const pctFormatter = new Intl.NumberFormat("da-DK", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+
+      function fmtEur(n) {
+        return eurFormatter.format(Math.round(n)) + " €";
+      }
+
+      function fmtDateDK(isoStr) {
+        if (!isoStr) return "";
+        const parts = isoStr.split("-");
+        if (parts.length !== 3) return isoStr;
+        return parts[2] + "." + parts[1] + "." + parts[0];
+      }
+
+      function todayISO() {
+        const d = new Date();
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, "0");
+        const day = String(d.getDate()).padStart(2, "0");
+        return y + "-" + m + "-" + day;
+      }
+
+      function escapeHTML(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      // App State: { days: { "1": { done: true, actual: 560, note: "...", date: "2026-12-26" } } }
+      let state = { days: {} };
+      let currentTab = "overview";
+      let currentFilter = "all";
+      let editingDay = null;
+      let localAvailable = false;
+
+      // Check localStorage availability
+      function testLocalStorage() {
+        try {
+          const k = "__pc_test__";
+          window.localStorage.setItem(k, "1");
+          window.localStorage.removeItem(k);
+          return true;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      // IndexedDB helper for extra persistence backup
+      function idbOpen() {
+        return new Promise(function (resolve, reject) {
+          if (!("indexedDB" in window)) return reject(new Error("No IDB"));
+          const req = indexedDB.open(IDB_NAME, 1);
+          req.onupgradeneeded = function () {
+            const db = req.result;
+            if (!db.objectStoreNames.contains(IDB_STORE)) {
+              db.createObjectStore(IDB_STORE);
+            }
+          };
+          req.onsuccess = function () { resolve(req.result); };
+          req.onerror = function () { reject(req.error); };
+        });
+      }
+
+      function idbSave(data) {
+        idbOpen().then(function (db) {
+          const tx = db.transaction(IDB_STORE, "readwrite");
+          tx.objectStore(IDB_STORE).put(data, STORAGE_KEY);
+        }).catch(function () {});
+      }
+
+      function idbLoad() {
+        return idbOpen().then(function (db) {
+          return new Promise(function (resolve) {
+            const tx = db.transaction(IDB_STORE, "readonly");
+            const req = tx.objectStore(IDB_STORE).get(STORAGE_KEY);
+            req.onsuccess = function () { resolve(req.result || null); };
+            req.onerror = function () { resolve(null); };
+          });
+        }).catch(function () { return null; });
+      }
+
+      function saveState() {
+        if (localAvailable) {
+          try {
+            window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          } catch (e) {}
+        }
+        idbSave(state);
+      }
+
+      function loadStateSync() {
+        localAvailable = testLocalStorage();
+        updateStorageBadge();
+        if (localAvailable) {
+          try {
+            const raw = window.localStorage.getItem(STORAGE_KEY);
+            if (raw) {
+              const parsed = JSON.parse(raw);
+              if (parsed && typeof parsed === "object" && parsed.days) {
+                state = parsed;
+                return true;
+              }
+            }
+          } catch (e) {}
+        }
+        return false;
+      }
+
+      function updateStorageBadge() {
+        const dot = document.getElementById("storageDot");
+        const txt = document.getElementById("storageText");
+        if (localAvailable) {
+          dot.classList.remove("warn");
+          txt.textContent = "Gemmes lokalt";
+        } else {
+          dot.classList.add("warn");
+          txt.textContent = "Midlertidig";
+        }
+      }
+
+      // Toast helper
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          el.classList.remove("show");
+        }, 2200);
+      }
+
+      // Derived metrics
+      function getDayRecord(dayNum) {
+        return state.days[String(dayNum)] || { done: false, actual: null, note: "", date: "" };
+      }
+
+      function getCompletedDays() {
+        return SCHEDULE.filter(function (d) {
+          return getDayRecord(d.day).done;
+        });
+      }
+
+      function getNextActiveDay() {
+        for (let i = 0; i < SCHEDULE.length; i++) {
+          if (!getDayRecord(SCHEDULE[i].day).done) {
+            return SCHEDULE[i];
+          }
+        }
+        return null;
+      }
+
+      function getCurrentBankroll() {
+        const done = getCompletedDays();
+        if (done.length === 0) return START_BANKROLL;
+        const latest = done[done.length - 1];
+        const rec = getDayRecord(latest.day);
+        if (rec.actual !== null && rec.actual !== "" && !isNaN(Number(rec.actual))) {
+          return Number(rec.actual);
+        }
+        return latest.target;
+      }
+
+      function getCurrentStreak() {
+        let streak = 0;
+        for (let i = 0; i < SCHEDULE.length; i++) {
+          if (getDayRecord(SCHEDULE[i].day).done) {
+            streak++;
+          } else {
+            break;
+          }
+        }
+        return streak;
+      }
+
+      // SVG icons
+      const ICON_CHECK = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+      const ICON_PENCIL = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>';
+
+      // Render Header Summary + Active Day + List
+      function renderOverview() {
+        const completed = getCompletedDays();
+        const doneCount = completed.length;
+        const pct = (doneCount / TOTAL_DAYS) * 100;
+        const bankroll = getCurrentBankroll();
+
+        document.getElementById("currentBankroll").textContent = fmtEur(bankroll);
+        document.getElementById("progressPct").textContent = pctFormatter.format(pct) + "%";
+        document.getElementById("progressDays").textContent = doneCount + " / " + TOTAL_DAYS + " dage";
+        document.getElementById("progressFill").style.width = Math.min(100, pct) + "%";
+
+        // Active Day Focus Card
+        const activeContainer = document.getElementById("activeDayContainer");
+        const activeDay = getNextActiveDay();
+
+        if (activeDay) {
+          activeContainer.innerHTML =
+            '<div class="card card-focus">' +
+              '<div class="focus-header">' +
+                '<div class="focus-left">' +
+                  '<span class="badge badge-blue">Aktiv dag</span>' +
+                  '<span class="focus-day-title">Dag ' + activeDay.day + '</span>' +
+                '</div>' +
+                '<span class="focus-hint">Næste skridt</span>' +
+              '</div>' +
+              '<div class="metrics-grid">' +
+                '<div class="metric-box">' +
+                  '<div class="metric-label">Start</div>' +
+                  '<div class="metric-val">' + fmtEur(activeDay.start) + '</div>' +
+                '</div>' +
+                '<div class="metric-box goal">' +
+                  '<div class="metric-label">Mål (+10%)</div>' +
+                  '<div class="metric-val green">' + fmtEur(activeDay.target) + '</div>' +
+                '</div>' +
+                '<div class="metric-box">' +
+                  '<div class="metric-label">Indsats (2,5%)</div>' +
+                  '<div class="metric-val orange">' + fmtEur(activeDay.stake) + '</div>' +
+                '</div>' +
+                '<div class="metric-box">' +
+                  '<div class="metric-label">Bonus (1,25%)</div>' +
+                  '<div class="metric-val purple">' + fmtEur(activeDay.bonus) + '</div>' +
+                '</div>' +
+              '</div>' +
+              '<button class="btn btn-primary" id="completeActiveBtn">' + ICON_CHECK + ' Markér Dag ' + activeDay.day + ' som gennemført</button>' +
+              '<button class="btn btn-secondary" id="logActiveBtn">Log resultat / note</button>' +
+            '</div>';
+
+          document.getElementById("completeActiveBtn").addEventListener("click", function () {
+            toggleDayDone(activeDay.day, true);
+          });
+          document.getElementById("logActiveBtn").addEventListener("click", function () {
+            openEditModal(activeDay.day);
+          });
+        } else {
+          activeContainer.innerHTML =
+            '<div class="card card-focus" style="text-align: center; border-color: rgba(40, 180, 70, 0.35);">' +
+              '<span class="badge badge-green" style="margin-bottom: 10px;">Challenge gennemført</span>' +
+              '<div style="font-size: 24px; font-weight: 800; margin-bottom: 6px;">100.000 € opnået!</div>' +
+              '<p style="margin: 0; color: var(--text-secondary); font-size: 14.5px;">Alle ' + TOTAL_DAYS + ' dage er gennemført. Stærkt gået!</p>' +
+            '</div>';
+        }
+
+        // Day List
+        const filtered = SCHEDULE.filter(function (d) {
+          const isDone = getDayRecord(d.day).done;
+          if (currentFilter === "remaining") return !isDone;
+          if (currentFilter === "done") return isDone;
+          return true;
+        });
+
+        document.getElementById("daysCountLabel").textContent = filtered.length + " dage";
+        const listEl = document.getElementById("dayList");
+
+        if (filtered.length === 0) {
+          listEl.innerHTML = '<div class="empty-state">Ingen dage i dette filter endnu.</div>';
+          return;
+        }
+
+        const activeDayNum = activeDay ? activeDay.day : -1;
+        let html = "";
+
+        for (let i = 0; i < filtered.length; i++) {
+          const d = filtered[i];
+          const rec = getDayRecord(d.day);
+          const isDone = !!rec.done;
+          const isAct = d.day === activeDayNum;
+
+          let cardClass = "day-card";
+          if (isAct) cardClass += " is-active";
+          else if (isDone) cardClass += " is-done";
+
+          let pillHtml = "";
+          if (isAct) pillHtml = '<span class="badge badge-blue">Aktiv</span>';
+          else if (isDone) pillHtml = '<span class="badge badge-green">Færdig</span>';
+
+          let extraHtml = "";
+          const hasActual = rec.actual !== null && rec.actual !== "" && !isNaN(Number(rec.actual));
+          const hasNote = rec.note && rec.note.trim().length > 0;
+          if (hasActual || hasNote) {
+            extraHtml += '<div class="day-extra">';
+            if (hasActual) {
+              const actualNum = Number(rec.actual);
+              const diff = actualNum - d.target;
+              const diffText = (diff >= 0 ? "+" : "") + fmtEur(diff);
+              const diffClass = diff >= 0 ? "diff-pos" : "diff-neg";
+              extraHtml +=
+                '<div class="day-actual">' +
+                  '<span>Faktisk saldo: ' + fmtEur(actualNum) + '</span>' +
+                  '<span class="' + diffClass + '">' + diffText + ' ift. mål</span>' +
+                '</div>';
+            }
+            if (hasNote) {
+              extraHtml += '<div class="day-note">' + escapeHTML(rec.note.trim()) + '</div>';
+            }
+            extraHtml += '</div>';
+          }
+
+          html +=
+            '<div class="' + cardClass + '">' +
+              '<div class="day-top">' +
+                '<div class="day-left">' +
+                  '<button class="check-btn ' + (isDone ? "checked" : "") + '" data-toggle="' + d.day + '" aria-label="Markér Dag ' + d.day + '">' +
+                    (isDone ? ICON_CHECK : "") +
+                  '</button>' +
+                  '<div class="day-title-wrap">' +
+                    '<span class="day-name">Dag ' + d.day + '</span>' +
+                    pillHtml +
+                    (rec.date ? '<span class="day-date">' + fmtDateDK(rec.date) + '</span>' : "") +
+                  '</div>' +
+                '</div>' +
+                '<button class="edit-btn" data-edit="' + d.day + '" aria-label="Redigér Dag ' + d.day + '">' + ICON_PENCIL + '</button>' +
+              '</div>' +
+              '<div class="day-stats">' +
+                '<div class="mini-stat"><div class="mini-label">Start</div><div class="mini-val">' + fmtEur(d.start) + '</div></div>' +
+                '<div class="mini-stat"><div class="mini-label">Mål</div><div class="mini-val green">' + fmtEur(d.target) + '</div></div>' +
+                '<div class="mini-stat"><div class="mini-label">Indsats</div><div class="mini-val orange">' + fmtEur(d.stake) + '</div></div>' +
+                '<div class="mini-stat"><div class="mini-label">Bonus</div><div class="mini-val purple">' + fmtEur(d.bonus) + '</div></div>' +
+              '</div>' +
+              extraHtml +
+            '</div>';
+        }
+
+        listEl.innerHTML = html;
+      }
+
+      // Render Statistics View
+      function renderStats() {
+        const completed = getCompletedDays();
+        const doneCount = completed.length;
+        const remaining = TOTAL_DAYS - doneCount;
+        const bankroll = getCurrentBankroll();
+        const profit = bankroll - START_BANKROLL;
+        const streak = getCurrentStreak();
+
+        document.getElementById("statDone").textContent = doneCount + " / " + TOTAL_DAYS;
+        document.getElementById("statRemaining").textContent = String(remaining);
+        const profitEl = document.getElementById("statProfit");
+        profitEl.textContent = (profit >= 0 ? "+" : "") + fmtEur(profit);
+        profitEl.style.color = profit >= 0 ? "var(--ios-green)" : "var(--ios-red)";
+        document.getElementById("statStreak").textContent = streak + (streak === 1 ? " dag" : " dage");
+
+        // Milestones
+        const milestoneTargets = [1000, 5000, 10000, 25000, 50000, 100000];
+        let mHtml = "";
+        for (let i = 0; i < milestoneTargets.length; i++) {
+          const m = milestoneTargets[i];
+          const dayObj = SCHEDULE.find(function (d) { return d.target >= m; });
+          const reached = bankroll >= m;
+          mHtml +=
+            '<div class="milestone-item ' + (reached ? "reached" : "") + '">' +
+              '<div class="milestone-left">' +
+                '<span class="milestone-icon">' + (reached ? "✓" : (i + 1)) + '</span>' +
+                '<span class="milestone-amount">' + fmtEur(m) + '</span>' +
+              '</div>' +
+              '<span class="milestone-day">' + (reached ? "Opnået" : ("Ca. Dag " + (dayObj ? dayObj.day : "-"))) + '</span>' +
+            '</div>';
+        }
+        document.getElementById("milestoneList").innerHTML = mHtml;
+
+        // Session log
+        const logEl = document.getElementById("sessionLog");
+        const loggedDays = SCHEDULE.filter(function (d) {
+          const r = getDayRecord(d.day);
+          return r.done || (r.note && r.note.trim()) || (r.actual !== null && r.actual !== "");
+        }).reverse();
+
+        if (loggedDays.length === 0) {
+          logEl.innerHTML = '<p style="margin: 8px 0 0 0; font-size: 14px; color: var(--text-secondary);">Ingen gennemførte sessioner endnu. Markér Dag 1 for at starte loggen.</p>';
+          return;
+        }
+
+        let lHtml = "";
+        for (let i = 0; i < loggedDays.length; i++) {
+          const d = loggedDays[i];
+          const r = getDayRecord(d.day);
+          const hasActual = r.actual !== null && r.actual !== "" && !isNaN(Number(r.actual));
+          const shownVal = hasActual ? Number(r.actual) : d.target;
+          lHtml +=
+            '<div class="log-item">' +
+              '<div class="log-top">' +
+                '<strong>Dag ' + d.day + (r.date ? ' <span style="font-weight:500; color:var(--text-tertiary); font-size:12.5px;">(' + fmtDateDK(r.date) + ')</span>' : "") + '</strong>' +
+                '<strong style="color: var(--ios-green);">' + fmtEur(shownVal) + '</strong>' +
+              '</div>' +
+              (r.note && r.note.trim() ? '<div class="day-note">' + escapeHTML(r.note.trim()) + '</div>' : '<div class="day-note" style="color: var(--text-tertiary);">Mål: ' + fmtEur(d.target) + '</div>') +
+            '</div>';
+        }
+        logEl.innerHTML = lHtml;
+      }
+
+      function renderAll() {
+        renderOverview();
+        renderStats();
+      }
+
+      // Actions
+      function toggleDayDone(dayNum, forceState) {
+        const key = String(dayNum);
+        const existing = getDayRecord(dayNum);
+        const nextDone = typeof forceState === "boolean" ? forceState : !existing.done;
+
+        state.days[key] = {
+          done: nextDone,
+          actual: existing.actual,
+          note: existing.note || "",
+          date: nextDone ? (existing.date || todayISO()) : existing.date
+        };
+
+        saveState();
+        renderAll();
+        showToast(nextDone ? ("Dag " + dayNum + " gemt som gennemført") : ("Dag " + dayNum + " markeret som ikke gennemført"));
+      }
+
+      function openEditModal(dayNum) {
+        editingDay = dayNum;
+        const d = SCHEDULE.find(function (x) { return x.day === dayNum; });
+        const rec = getDayRecord(dayNum);
+
+        document.getElementById("modalTitle").textContent = "Dag " + dayNum;
+        document.getElementById("modalSummary").innerHTML =
+          '<div class="metric-box"><div class="metric-label">Start</div><div class="metric-val">' + fmtEur(d.start) + '</div></div>' +
+          '<div class="metric-box goal"><div class="metric-label">Mål (+10%)</div><div class="metric-val green">' + fmtEur(d.target) + '</div></div>';
+
+        document.getElementById("modalDoneToggle").checked = !!rec.done;
+        document.getElementById("modalActualInput").value = (rec.actual !== null && rec.actual !== "") ? rec.actual : "";
+        document.getElementById("modalDateInput").value = rec.date || todayISO();
+        document.getElementById("modalNoteInput").value = rec.note || "";
+
+        const modal = document.getElementById("editModal");
+        modal.classList.add("open");
+        modal.setAttribute("aria-hidden", "false");
+      }
+
+      function closeEditModal() {
+        const modal = document.getElementById("editModal");
+        modal.classList.remove("open");
+        modal.setAttribute("aria-hidden", "true");
+        editingDay = null;
+      }
+
+      function saveEditModal() {
+        if (!editingDay) return;
+        const done = document.getElementById("modalDoneToggle").checked;
+        const actualRaw = document.getElementById("modalActualInput").value.trim();
+        const dateVal = document.getElementById("modalDateInput").value;
+        const noteVal = document.getElementById("modalNoteInput").value.trim();
+
+        state.days[String(editingDay)] = {
+          done: done,
+          actual: actualRaw === "" ? null : Number(actualRaw),
+          date: dateVal || (done ? todayISO() : ""),
+          note: noteVal
+        };
+
+        saveState();
+        renderAll();
+        showToast("Dag " + editingDay + " opdateret");
+        closeEditModal();
+      }
+
+      // Event Listeners: Tabs
+      document.querySelectorAll("header .seg-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          currentTab = btn.getAttribute("data-tab");
+          document.querySelectorAll("header .seg-btn").forEach(function (b) {
+            const active = b === btn;
+            b.classList.toggle("active", active);
+            b.setAttribute("aria-selected", active ? "true" : "false");
+          });
+          document.querySelectorAll(".view").forEach(function (v) {
+            v.classList.remove("active");
+          });
+          document.getElementById("view-" + currentTab).classList.add("active");
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      });
+
+      // Event Listeners: Filter
+      document.querySelectorAll(".filter-bar .seg-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          currentFilter = btn.getAttribute("data-filter");
+          document.querySelectorAll(".filter-bar .seg-btn").forEach(function (b) {
+            b.classList.toggle("active", b === btn);
+          });
+          renderOverview();
+        });
+      });
+
+      // Delegated clicks on Day List
+      document.getElementById("dayList").addEventListener("click", function (e) {
+        const toggleBtn = e.target.closest("[data-toggle]");
+        if (toggleBtn) {
+          toggleDayDone(Number(toggleBtn.getAttribute("data-toggle")));
+          return;
+        }
+        const editBtn = e.target.closest("[data-edit]");
+        if (editBtn) {
+          openEditModal(Number(editBtn.getAttribute("data-edit")));
+        }
+      });
+
+      // Modal events
+      document.getElementById("closeModalBtn").addEventListener("click", closeEditModal);
+      document.getElementById("cancelModalBtn").addEventListener("click", closeEditModal);
+      document.getElementById("saveModalBtn").addEventListener("click", saveEditModal);
+      document.getElementById("editModal").addEventListener("click", function (e) {
+        if (e.target === this) closeEditModal();
+      });
+
+      // Export Backup
+      document.getElementById("exportBtn").addEventListener("click", function () {
+        const payload = JSON.stringify({
+          app: "Poker Challenge +10%",
+          exportedAt: new Date().toISOString(),
+          state: state
+        }, null, 2);
+        const blob = new Blob([payload], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "poker-challenge-backup-" + todayISO() + ".json";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast("Sikkerhedskopi downloadet");
+      });
+
+      // Import Backup
+      const importFile = document.getElementById("importFile");
+      document.getElementById("importBtn").addEventListener("click", function () {
+        importFile.click();
+      });
+      importFile.addEventListener("change", function (e) {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function () {
+          try {
+            const parsed = JSON.parse(String(reader.result));
+            const nextState = parsed.state && parsed.state.days ? parsed.state : (parsed.days ? parsed : null);
+            if (!nextState) throw new Error("Ugyldig fil");
+            state = nextState;
+            saveState();
+            renderAll();
+            showToast("Backup gendannet!");
+          } catch (err) {
+            showToast("Kunne ikke læse backup-filen");
+          }
+          importFile.value = "";
+        };
+        reader.readAsText(file);
+      });
+
+      // Reset Modal
+      const resetModal = document.getElementById("resetModal");
+      document.getElementById("resetBtn").addEventListener("click", function () {
+        resetModal.classList.add("open");
+        resetModal.setAttribute("aria-hidden", "false");
+      });
+      function closeResetModal() {
+        resetModal.classList.remove("open");
+        resetModal.setAttribute("aria-hidden", "true");
+      }
+      document.getElementById("cancelResetBtn").addEventListener("click", closeResetModal);
+      resetModal.addEventListener("click", function (e) {
+        if (e.target === this) closeResetModal();
+      });
+      document.getElementById("confirmResetBtn").addEventListener("click", function () {
+        state = { days: {} };
+        saveState();
+        renderAll();
+        closeResetModal();
+        showToast("Challenge nulstillet");
+      });
+
+      // Initialize
+      const loadedFromLocal = loadStateSync();
+      renderAll();
+
+      // If localStorage was empty, check IndexedDB fallback
+      if (!loadedFromLocal) {
+        idbLoad().then(function (saved) {
+          if (saved && saved.days && Object.keys(saved.days).length > 0) {
+            state = saved;
+            saveState();
+            renderAll();
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
