@@ -35,6 +35,7 @@
       --ios-blue-soft: #E5F1FF;
       --ios-green: #28B446;
       --ios-green-bright: #34C759;
+      --ios-green-active: #249D42;
       --ios-green-soft: #E8F8ED;
       --ios-orange: #F08A00;
       --ios-purple: #5856D6;
@@ -350,8 +351,18 @@
       border-color: rgba(40, 180, 70, 0.22);
     }
 
+    .metric-box.highlight-blue {
+      background: var(--ios-blue-soft);
+      border-color: rgba(0, 122, 255, 0.22);
+    }
+
+    .metric-box.highlight-red {
+      background: var(--surface-red);
+      border-color: rgba(255, 59, 48, 0.20);
+    }
+
     .metric-label {
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 500;
       color: var(--text-secondary);
       margin-bottom: 4px;
@@ -361,6 +372,10 @@
       color: #218C3A;
     }
 
+    .metric-box.highlight-blue .metric-label {
+      color: var(--ios-blue);
+    }
+
     .metric-val {
       font-size: 19px;
       font-weight: 700;
@@ -368,9 +383,18 @@
       color: var(--text-primary);
     }
 
+    .metric-sub {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-top: 3px;
+    }
+
     .metric-val.green { color: var(--ios-green); }
     .metric-val.orange { color: var(--ios-orange); }
     .metric-val.purple { color: var(--ios-purple); }
+    .metric-val.blue { color: var(--ios-blue); }
+    .metric-val.red { color: var(--ios-red); }
 
     /* Buttons */
     .btn {
@@ -392,6 +416,17 @@
       transform: scale(0.985);
     }
 
+    .btn:disabled {
+      opacity: 0.42;
+      pointer-events: none;
+    }
+
+    .btn-sm {
+      padding: 11px 12px;
+      font-size: 14px;
+      border-radius: 12px;
+    }
+
     .btn-primary {
       background: var(--ios-blue);
       color: #FFFFFF;
@@ -402,10 +437,26 @@
       background: var(--ios-blue-active);
     }
 
+    .btn-green {
+      background: var(--ios-green);
+      color: #FFFFFF;
+      box-shadow: 0 2px 8px rgba(40, 180, 70, 0.26);
+    }
+
+    .btn-green:active {
+      background: var(--ios-green-active);
+    }
+
     .btn-secondary {
       background: var(--surface-secondary);
       color: var(--ios-blue);
       margin-top: 9px;
+    }
+
+    .btn-soft {
+      background: var(--surface-secondary);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
     }
 
     .btn-danger {
@@ -417,6 +468,21 @@
       background: var(--surface);
       color: var(--text-primary);
       border: 1px solid var(--border-strong);
+    }
+
+    .text-link-btn {
+      border: none;
+      background: transparent;
+      color: var(--ios-blue);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 4px 6px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .text-link-btn:active {
+      background: var(--ios-blue-soft);
     }
 
     /* Section Headers */
@@ -608,6 +674,157 @@
       background: var(--surface);
       border-radius: var(--radius-lg);
       font-size: 14.5px;
+    }
+
+    /* Streak Calculator */
+    .streak-meta-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .streak-setup {
+      display: none;
+      background: var(--surface-secondary);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 14px;
+      border: 1px solid var(--border);
+    }
+
+    .streak-setup.open {
+      display: block;
+    }
+
+    .streak-setup-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .streak-setup label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+    }
+
+    .streak-setup input {
+      width: 100%;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 9px 10px;
+      font-size: 15px;
+      background: var(--surface);
+      color: var(--text-primary);
+      outline: none;
+    }
+
+    .streak-stop-banner {
+      display: none;
+      background: var(--surface-red);
+      border: 1px solid rgba(255, 59, 48, 0.25);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .streak-stop-banner.show {
+      display: block;
+    }
+
+    .streak-stop-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ios-red);
+      margin-bottom: 4px;
+    }
+
+    .streak-stop-desc {
+      font-size: 13.5px;
+      color: var(--text-primary);
+      line-height: 1.4;
+      margin-bottom: 12px;
+    }
+
+    .streak-btn-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .ladder-details {
+      margin-top: 14px;
+      border-top: 1px solid rgba(60, 60, 67, 0.08);
+      padding-top: 12px;
+    }
+
+    .ladder-summary {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ios-blue);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      user-select: none;
+    }
+
+    .ladder-summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .ladder-table-wrap {
+      margin-top: 10px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .ladder-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+
+    .ladder-table th {
+      background: var(--surface-secondary);
+      color: var(--text-secondary);
+      font-weight: 600;
+      text-align: right;
+      padding: 8px 8px;
+      font-size: 11px;
+    }
+
+    .ladder-table th:first-child,
+    .ladder-table td:first-child {
+      text-align: left;
+    }
+
+    .ladder-table td {
+      padding: 7.5px 8px;
+      text-align: right;
+      border-top: 1px solid rgba(60, 60, 67, 0.06);
+      font-variant-numeric: tabular-nums;
+      color: var(--text-primary);
+    }
+
+    .ladder-table tr.current-step {
+      background: var(--ios-blue-soft);
+      font-weight: 700;
+    }
+
+    .ladder-table tr.done-step td {
+      color: var(--text-tertiary);
     }
 
     /* Rules View */
@@ -1078,8 +1295,138 @@
         <div class="day-list" id="dayList"></div>
       </section>
 
-      <!-- TAB 2: REGLER -->
+      <!-- TAB 2: REGLER & STIME-BEREGNER -->
       <section id="view-rules" class="view">
+        <!-- INTERAKTIV +50% GEVINST-PRES BEREGNER -->
+        <div class="card card-focus" id="streakCard">
+          <div class="rule-head" style="margin-bottom: 6px;">
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <h2 class="section-title">Næste Ante</h2>
+              <span class="badge badge-green">+50% pres</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 4px;">
+              <button class="text-link-btn" id="toggleStreakSetupBtn">Tilpas</button>
+              <button class="text-link-btn" id="resetStreakBtn">Nulstil</button>
+            </div>
+          </div>
+
+          <div class="streak-meta-bar">
+            <span id="streakStatusMeta">Hånd 1 · 0 fulde gevinster i træk</span>
+            <span id="streakStartMeta">Start: 500 € (Ante 10 €)</span>
+          </div>
+
+          <div class="streak-setup" id="streakSetupBox">
+            <div class="streak-setup-grid">
+              <div>
+                <label for="streakStartInput">Startsaldo (€)</label>
+                <input type="number" inputmode="decimal" step="5" id="streakStartInput" />
+              </div>
+              <div>
+                <label for="streakBaseAnteInput">Grund-Ante (€)</label>
+                <input type="number" inputmode="decimal" step="5" id="streakBaseAnteInput" />
+              </div>
+            </div>
+            <div class="streak-btn-grid" style="margin-top: 0;">
+              <button class="btn btn-primary btn-sm" id="applyStreakSetupBtn">Anvend beløb</button>
+              <button class="btn btn-soft btn-sm" id="syncActiveDayBtn">Brug aktiv dag</button>
+            </div>
+          </div>
+
+          <div class="streak-stop-banner" id="streakStopBanner">
+            <div class="streak-stop-title">Tabt call – stop for i dag!</div>
+            <div class="streak-stop-desc" id="streakStopDesc"></div>
+            <div class="streak-btn-grid" style="margin-top: 0;">
+              <button class="btn btn-primary btn-sm" id="logStreakResultBtn">Log saldo i dag</button>
+              <button class="btn btn-soft btn-sm" id="newStreakFromStopBtn">Ny stime</button>
+            </div>
+          </div>
+
+          <div class="metrics-grid" style="margin-bottom: 14px;">
+            <div class="metric-box highlight-blue">
+              <div class="metric-label">Næste Ante</div>
+              <div class="metric-val blue" id="streakNextAnte">10 €</div>
+              <div class="metric-sub" id="streakCallRisk">Call: 20 € · Risiko: 30 €</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">Aktuel saldo</div>
+              <div class="metric-val" id="streakBankroll">500 €</div>
+              <div class="metric-sub" id="streakDelta">0 € i denne stime</div>
+            </div>
+            <div class="metric-box goal">
+              <div class="metric-label">Ved fuld gevinst (+3×)</div>
+              <div class="metric-val green" id="streakIfWin">530 €</div>
+              <div class="metric-sub" id="streakNextPreview">Næste Ante → 15 €</div>
+            </div>
+            <div class="metric-box" id="streakLoseBox">
+              <div class="metric-label">Ved tabt call (stop)</div>
+              <div class="metric-val" id="streakIfLose">470 €</div>
+              <div class="metric-sub" id="streakLoseDelta">-30 € ift. start</div>
+            </div>
+          </div>
+
+          <button class="btn btn-green" id="streakFullWinBtn">Fuld gevinst (+3× Ante → +50% pres)</button>
+
+          <div class="streak-btn-grid">
+            <button class="btn btn-soft btn-sm" id="streakSmallWinBtn">Lille gevinst (+1×)</button>
+            <button class="btn btn-soft btn-sm" id="streakFoldBtn">Fold (-1× Ante)</button>
+          </div>
+
+          <div class="streak-btn-grid">
+            <button class="btn btn-danger btn-sm" id="streakLostCallBtn">Tabt call (-3× → Stop)</button>
+            <button class="btn btn-outline btn-sm" id="streakUndoBtn" disabled>Fortryd</button>
+          </div>
+
+          <details class="ladder-details" id="ladderDetails">
+            <summary class="ladder-summary">
+              <span id="ladderSummaryTitle">Se 10-hånds stime-plan (fra 500 €)</span>
+              <span style="font-size: 12px; color: var(--text-tertiary);">Vis / skjul ▾</span>
+            </summary>
+            <div class="ladder-table-wrap">
+              <table class="ladder-table">
+                <thead>
+                  <tr>
+                    <th>Hånd</th>
+                    <th>Ante</th>
+                    <th>Ved gevinst</th>
+                    <th>Ved tab (stop)</th>
+                  </tr>
+                </thead>
+                <tbody id="streakLadderBody"></tbody>
+              </table>
+            </div>
+          </details>
+        </div>
+
+        <!-- +50% GEVINST-PRES REGLER -->
+        <div class="card">
+          <div class="rule-head">
+            <h2 class="section-title">+50% gevinst-pres</h2>
+            <span class="badge badge-green">Stime-model</span>
+          </div>
+          <p class="rule-intro">
+            Ved kun at hæve Anten med 50% (ikke 100%) låser du automatisk mere af gevinsten fast for hver hånd. Allerede fra Hånd 3 spiller du på husets penge.
+          </p>
+          <div class="rule-list">
+            <div class="rule-item green">
+              <strong>Fuld gevinst (dealer kvalificerer, +3× Ante)</strong>
+              Gang din nuværende Ante med <strong>1,5</strong> og rund ned til nærmeste 0 eller 5.
+            </div>
+            <div class="rule-item">
+              <strong>Lille gevinst (+1× Ante) eller Fold</strong>
+              Hold samme Ante – pres kun indsatsen efter fulde gevinster.
+            </div>
+            <div class="rule-item">
+              <strong>1/3-loftet på bordet</strong>
+              Din Ante må aldrig overstige <strong>1/3 af din aktuelle saldo</strong>, så du altid har råd til at lægge 2× Ante på et call.
+            </div>
+            <div class="rule-item red">
+              <strong>Stop ved første tabte call</strong>
+              Så snart en callet hånd taber, lukkes bordet for i dag. Bliv ved så længe stime-vinduet kører – én varm stime på 5–10 hænder kan springe flere uger frem.
+            </div>
+          </div>
+        </div>
+
+        <!-- 82% / 18% CALL-FOLD GUIDE -->
         <div class="ratio-strip">
           <div class="ratio-card">
             <div class="ratio-num" style="color: var(--ios-green);">~82% Call</div>
@@ -1155,12 +1502,12 @@
           </div>
           <div class="rule-list">
             <div class="rule-item">
-              <strong>Luk bordet øjeblikkeligt ved +10%</strong>
-              Hver ekstra hånd giver huset en ny chance. Rammer du dagens mål på to hænder, så log ud med det samme – spil aldrig "lige én hånd mere".
+              <strong>Vælg stop-strategi før sessionen</strong>
+              Spiller du med <strong>+50% gevinst-pres</strong>, rider du vinderstimen og stopper ved første tabte call. Spiller du flade indsatser uden pres, lukker du bordet øjeblikkeligt ved +10%.
             </div>
             <div class="rule-item">
-              <strong>Stop ved første tabte call</strong>
-              Fortsæt så længe du vinder eller folder svage hænder. Caller du med en god hånd og taber, lukkes bordet for i dag – vend tilbage næste dag med et friskt hoved.
+              <strong>Jagt aldrig et tab</strong>
+              Hæv kun indsatsen ved gevinst – aldrig efter en tabt hånd. Når det første call taber, er bordet lukket til næste dag.
             </div>
             <div class="rule-item">
               <strong>Håndtering af minusdage i appen</strong>
@@ -1180,8 +1527,8 @@
           </div>
           <div class="rule-list">
             <div class="rule-item">
-              <strong>Fast Ante (2,5%) – altid rundet ned</strong>
-              Et call koster 2× Ante, så hver callet hånd risikerer reelt <strong>7,5%</strong> af bankrollen (op til <strong>8,75%</strong> inkl. Bonus). Hæv aldrig indsatsen for at indhente et tab.
+              <strong>Grund-Ante (2,5%) – altid rundet ned</strong>
+              Et call koster 2× Ante, så hver callet hånd risikerer reelt <strong>7,5%</strong> af bankrollen (op til <strong>8,75%</strong> inkl. Bonus) på første hånd.
             </div>
             <div class="rule-item">
               <strong>Vær opmærksom på AA Bonus (1,25%)</strong>
@@ -1345,6 +1692,7 @@
       "use strict";
 
       const STORAGE_KEY = "poker_challenge_500_100k_v2";
+      const STREAK_STORAGE_KEY = "poker_challenge_streak_v1";
       const IDB_NAME = "PokerChallengeDB";
       const IDB_STORE = "state";
       const START_BANKROLL = 500;
@@ -1389,6 +1737,13 @@
         return eurFormatter.format(Math.round(n)) + " €";
       }
 
+      function fmtSignedEur(n) {
+        const rounded = Math.round(n);
+        if (rounded > 0) return "+" + eurFormatter.format(rounded) + " €";
+        if (rounded < 0) return "-" + eurFormatter.format(Math.abs(rounded)) + " €";
+        return "0 €";
+      }
+
       function fmtDateDK(isoStr) {
         if (!isoStr) return "";
         const parts = isoStr.split("-");
@@ -1413,8 +1768,9 @@
           .replace(/'/g, "&#39;");
       }
 
-      // App State: { days: { "1": { done: true, actual: 560, note: "...", date: "2026-12-26" } } }
+      // App State
       let state = { days: {} };
+      let streak = null;
       let currentTab = "overview";
       let currentFilter = "all";
       let editingDay = null;
@@ -1473,6 +1829,14 @@
           } catch (e) {}
         }
         idbSave(state);
+      }
+
+      function saveStreak() {
+        if (localAvailable && streak) {
+          try {
+            window.localStorage.setItem(STREAK_STORAGE_KEY, JSON.stringify(streak));
+          } catch (e) {}
+        }
       }
 
       function loadStateSync() {
@@ -1549,15 +1913,207 @@
       }
 
       function getCurrentStreak() {
-        let streak = 0;
+        let count = 0;
         for (let i = 0; i < SCHEDULE.length; i++) {
           if (getDayRecord(SCHEDULE[i].day).done) {
-            streak++;
+            count++;
           } else {
             break;
           }
         }
-        return streak;
+        return count;
+      }
+
+      // Streak Calculator helpers (+50% press model)
+      function getDefaultStreakParams() {
+        const bankroll = getCurrentBankroll();
+        const activeDay = getNextActiveDay();
+        let baseAnte = activeDay && bankroll === activeDay.start
+          ? activeDay.stake
+          : Math.max(5, floor5(bankroll * 0.025));
+        const maxAnte = Math.max(5, floor5(bankroll / 3));
+        baseAnte = Math.min(baseAnte, maxAnte);
+        return { startBankroll: bankroll, baseAnte: baseAnte };
+      }
+
+      function createFreshStreak(startBankroll, baseAnte, custom) {
+        const safeBankroll = Math.max(15, Number(startBankroll) || START_BANKROLL);
+        const maxAnte = Math.max(5, floor5(safeBankroll / 3));
+        const safeAnte = Math.max(5, Math.min(floor5(Number(baseAnte) || 10), maxAnte));
+        return {
+          startBankroll: safeBankroll,
+          baseAnte: safeAnte,
+          bankroll: safeBankroll,
+          ante: safeAnte,
+          wins: 0,
+          hands: 0,
+          stopped: false,
+          custom: !!custom,
+          history: []
+        };
+      }
+
+      function initStreak() {
+        if (localAvailable) {
+          try {
+            const raw = window.localStorage.getItem(STREAK_STORAGE_KEY);
+            if (raw) {
+              const parsed = JSON.parse(raw);
+              if (parsed && typeof parsed.bankroll === "number" && typeof parsed.ante === "number") {
+                streak = parsed;
+                if (!Array.isArray(streak.history)) streak.history = [];
+                // If user hasn't played any hands yet and didn't customize, keep synced with active day
+                if (streak.hands === 0 && !streak.custom) {
+                  const def = getDefaultStreakParams();
+                  streak = createFreshStreak(def.startBankroll, def.baseAnte, false);
+                }
+                return;
+              }
+            }
+          } catch (e) {}
+        }
+        const def = getDefaultStreakParams();
+        streak = createFreshStreak(def.startBankroll, def.baseAnte, false);
+      }
+
+      function computeNextPressAnte(currentAnte, nextBankroll) {
+        const maxAnte = floor5(nextBankroll / 3);
+        if (maxAnte < 5) return Math.max(0, Math.floor(nextBankroll / 3));
+        const pressed = floor5(currentAnte * 1.5);
+        return Math.max(5, Math.min(pressed, maxAnte));
+      }
+
+      function capAnteToBankroll(currentAnte, nextBankroll) {
+        const maxAnte = floor5(nextBankroll / 3);
+        if (maxAnte < 5) return Math.max(0, Math.floor(nextBankroll / 3));
+        return Math.max(5, Math.min(currentAnte, maxAnte));
+      }
+
+      function pushStreakSnapshot() {
+        streak.history.push({
+          bankroll: streak.bankroll,
+          ante: streak.ante,
+          wins: streak.wins,
+          hands: streak.hands,
+          stopped: streak.stopped
+        });
+        if (streak.history.length > 50) streak.history.shift();
+      }
+
+      function renderStreak() {
+        if (!streak) initStreak();
+        const risk = streak.ante * 3;
+        const callAmt = streak.ante * 2;
+        const delta = streak.bankroll - streak.startBankroll;
+        const ifWinBankroll = streak.bankroll + risk;
+        const nextAnteAfterWin = computeNextPressAnte(streak.ante, ifWinBankroll);
+        const ifLoseBankroll = Math.max(0, streak.bankroll - risk);
+        const loseDelta = ifLoseBankroll - streak.startBankroll;
+
+        document.getElementById("streakStatusMeta").textContent =
+          "Hånd " + (streak.wins + 1) + " · " + streak.wins + (streak.wins === 1 ? " fuld gevinst" : " fulde gevinster") + " i træk";
+        document.getElementById("streakStartMeta").textContent =
+          "Start: " + fmtEur(streak.startBankroll) + " (Ante " + fmtEur(streak.baseAnte) + ")";
+
+        document.getElementById("streakNextAnte").textContent = fmtEur(streak.ante);
+        document.getElementById("streakCallRisk").textContent =
+          "Call: " + fmtEur(callAmt) + " · Risiko: " + fmtEur(risk);
+
+        document.getElementById("streakBankroll").textContent = fmtEur(streak.bankroll);
+        const deltaEl = document.getElementById("streakDelta");
+        deltaEl.textContent = fmtSignedEur(delta) + " i denne stime";
+        deltaEl.style.color = delta > 0 ? "var(--ios-green)" : (delta < 0 ? "var(--ios-red)" : "var(--text-secondary)");
+
+        document.getElementById("streakIfWin").textContent = fmtEur(ifWinBankroll);
+        document.getElementById("streakNextPreview").textContent = "Næste Ante → " + fmtEur(nextAnteAfterWin);
+
+        document.getElementById("streakIfLose").textContent = fmtEur(ifLoseBankroll);
+        const loseBox = document.getElementById("streakLoseBox");
+        const loseVal = document.getElementById("streakIfLose");
+        const loseDeltaEl = document.getElementById("streakLoseDelta");
+
+        loseBox.classList.remove("goal", "highlight-red");
+        loseVal.classList.remove("green", "red");
+        if (loseDelta > 0) {
+          loseBox.classList.add("goal");
+          loseVal.classList.add("green");
+          loseDeltaEl.textContent = fmtSignedEur(loseDelta) + " (husets penge)";
+          loseDeltaEl.style.color = "#218C3A";
+        } else if (loseDelta < 0) {
+          loseBox.classList.add("highlight-red");
+          loseVal.classList.add("red");
+          loseDeltaEl.textContent = fmtSignedEur(loseDelta) + " ift. start";
+          loseDeltaEl.style.color = "var(--ios-red)";
+        } else {
+          loseDeltaEl.textContent = "0 € ift. start";
+          loseDeltaEl.style.color = "var(--text-secondary)";
+        }
+
+        // Stop banner & button disabled state
+        const stopBanner = document.getElementById("streakStopBanner");
+        const disabled = !!streak.stopped || streak.ante <= 0;
+        document.getElementById("streakFullWinBtn").disabled = disabled;
+        document.getElementById("streakSmallWinBtn").disabled = disabled;
+        document.getElementById("streakFoldBtn").disabled = disabled;
+        document.getElementById("streakLostCallBtn").disabled = disabled;
+        document.getElementById("streakUndoBtn").disabled = streak.history.length === 0;
+
+        if (streak.stopped) {
+          stopBanner.classList.add("show");
+          const daysReached = SCHEDULE.filter(function (d) { return streak.bankroll >= d.target; }).length;
+          const activeDay = getNextActiveDay();
+          let extraMsg = "";
+          if (delta > 0 && activeDay && streak.bankroll >= activeDay.target) {
+            extraMsg = " Du er over målet for Dag " + activeDay.day + (daysReached > activeDay.day ? " (dækker helt til Dag " + daysReached + "!)" : "!");
+          }
+          document.getElementById("streakStopDesc").innerHTML =
+            "Slutsaldo: <strong>" + fmtEur(streak.bankroll) + "</strong> (" + fmtSignedEur(delta) + " efter " + streak.wins +
+            (streak.wins === 1 ? " fuld gevinst" : " fulde gevinster") + ")." + extraMsg;
+          const logBtn = document.getElementById("logStreakResultBtn");
+          if (activeDay) {
+            logBtn.textContent = "Log på Dag " + activeDay.day;
+            logBtn.style.display = "inline-flex";
+          } else {
+            logBtn.style.display = "none";
+          }
+        } else {
+          stopBanner.classList.remove("show");
+        }
+
+        // Dynamic 10-hand ladder table
+        document.getElementById("ladderSummaryTitle").textContent =
+          "Se 10-hånds stime-plan (fra " + fmtEur(streak.startBankroll) + ")";
+        let simBal = streak.startBankroll;
+        let simAnte = streak.baseAnte;
+        let rowsHtml = "";
+        for (let h = 1; h <= 10; h++) {
+          const simRisk = simAnte * 3;
+          const winBal = simBal + simRisk;
+          const loseBal = Math.max(0, simBal - simRisk);
+          const lDelta = loseBal - streak.startBankroll;
+          let rowClass = "";
+          if (!streak.stopped && h === streak.wins + 1) rowClass = "current-step";
+          else if (h <= streak.wins) rowClass = "done-step";
+
+          const loseColor = lDelta > 0 ? "color: var(--ios-green); font-weight: 700;" : "";
+          rowsHtml +=
+            '<tr class="' + rowClass + '">' +
+              '<td>Hånd ' + h + '</td>' +
+              '<td>' + fmtEur(simAnte) + '</td>' +
+              '<td style="color: var(--ios-green); font-weight: 600;">' + fmtEur(winBal) + '</td>' +
+              '<td style="' + loseColor + '">' + fmtEur(loseBal) + '</td>' +
+            '</tr>';
+          simBal = winBal;
+          simAnte = computeNextPressAnte(simAnte, simBal);
+        }
+        document.getElementById("streakLadderBody").innerHTML = rowsHtml;
+
+        // Keep setup inputs synced when box is closed
+        const setupBox = document.getElementById("streakSetupBox");
+        if (!setupBox.classList.contains("open")) {
+          document.getElementById("streakStartInput").value = streak.startBankroll;
+          document.getElementById("streakBaseAnteInput").value = streak.baseAnte;
+        }
       }
 
       // SVG icons
@@ -1717,14 +2273,14 @@
         const remaining = TOTAL_DAYS - doneCount;
         const bankroll = getCurrentBankroll();
         const profit = bankroll - START_BANKROLL;
-        const streak = getCurrentStreak();
+        const dayStreak = getCurrentStreak();
 
         document.getElementById("statDone").textContent = doneCount + " / " + TOTAL_DAYS;
         document.getElementById("statRemaining").textContent = String(remaining);
         const profitEl = document.getElementById("statProfit");
         profitEl.textContent = (profit >= 0 ? "+" : "") + fmtEur(profit);
         profitEl.style.color = profit >= 0 ? "var(--ios-green)" : "var(--ios-red)";
-        document.getElementById("statStreak").textContent = streak + (streak === 1 ? " dag" : " dage");
+        document.getElementById("statStreak").textContent = dayStreak + (dayStreak === 1 ? " dag" : " dage");
 
         // Milestones
         const milestoneTargets = [1000, 5000, 10000, 25000, 50000, 100000];
@@ -1777,6 +2333,12 @@
       function renderAll() {
         renderOverview();
         renderStats();
+        if (streak && streak.hands === 0 && !streak.custom) {
+          const def = getDefaultStreakParams();
+          streak = createFreshStreak(def.startBankroll, def.baseAnte, false);
+          saveStreak();
+        }
+        renderStreak();
       }
 
       // Actions
@@ -1797,7 +2359,7 @@
         showToast(nextDone ? ("Dag " + dayNum + " gemt som gennemført") : ("Dag " + dayNum + " markeret som ikke gennemført"));
       }
 
-      function openEditModal(dayNum) {
+      function openEditModal(dayNum, prefillActual, prefillNote) {
         editingDay = dayNum;
         const d = SCHEDULE.find(function (x) { return x.day === dayNum; });
         const rec = getDayRecord(dayNum);
@@ -1807,10 +2369,13 @@
           '<div class="metric-box"><div class="metric-label">Start</div><div class="metric-val">' + fmtEur(d.start) + '</div></div>' +
           '<div class="metric-box goal"><div class="metric-label">Mål (+10%)</div><div class="metric-val green">' + fmtEur(d.target) + '</div></div>';
 
-        document.getElementById("modalDoneToggle").checked = !!rec.done;
-        document.getElementById("modalActualInput").value = (rec.actual !== null && rec.actual !== "") ? rec.actual : "";
+        const hasPrefill = typeof prefillActual === "number" && !isNaN(prefillActual);
+        document.getElementById("modalDoneToggle").checked = hasPrefill ? (prefillActual >= d.target) : !!rec.done;
+        document.getElementById("modalActualInput").value = hasPrefill
+          ? String(Math.round(prefillActual))
+          : ((rec.actual !== null && rec.actual !== "") ? rec.actual : "");
         document.getElementById("modalDateInput").value = rec.date || todayISO();
-        document.getElementById("modalNoteInput").value = rec.note || "";
+        document.getElementById("modalNoteInput").value = prefillNote ? prefillNote : (rec.note || "");
 
         const modal = document.getElementById("editModal");
         modal.classList.add("open");
@@ -1843,6 +2408,121 @@
         showToast("Dag " + editingDay + " opdateret");
         closeEditModal();
       }
+
+      // Event Listeners: Streak Calculator
+      document.getElementById("streakFullWinBtn").addEventListener("click", function () {
+        if (streak.stopped || streak.ante <= 0) return;
+        pushStreakSnapshot();
+        streak.bankroll += streak.ante * 3;
+        streak.wins += 1;
+        streak.hands += 1;
+        streak.ante = computeNextPressAnte(streak.ante, streak.bankroll);
+        saveStreak();
+        renderStreak();
+        showToast("Fuld gevinst! Næste Ante: " + fmtEur(streak.ante));
+      });
+
+      document.getElementById("streakSmallWinBtn").addEventListener("click", function () {
+        if (streak.stopped || streak.ante <= 0) return;
+        pushStreakSnapshot();
+        streak.bankroll += streak.ante;
+        streak.hands += 1;
+        streak.ante = capAnteToBankroll(streak.ante, streak.bankroll);
+        saveStreak();
+        renderStreak();
+        showToast("Lille gevinst – hold Ante på " + fmtEur(streak.ante));
+      });
+
+      document.getElementById("streakFoldBtn").addEventListener("click", function () {
+        if (streak.stopped || streak.ante <= 0) return;
+        pushStreakSnapshot();
+        streak.bankroll = Math.max(0, streak.bankroll - streak.ante);
+        streak.hands += 1;
+        const capped = capAnteToBankroll(streak.ante, streak.bankroll);
+        const wasCapped = capped < streak.ante;
+        streak.ante = capped;
+        saveStreak();
+        renderStreak();
+        showToast(wasCapped ? ("Fold – Ante sænket til 1/3-loft (" + fmtEur(streak.ante) + ")") : ("Fold – hold Ante på " + fmtEur(streak.ante)));
+      });
+
+      document.getElementById("streakLostCallBtn").addEventListener("click", function () {
+        if (streak.stopped || streak.ante <= 0) return;
+        pushStreakSnapshot();
+        streak.bankroll = Math.max(0, streak.bankroll - streak.ante * 3);
+        streak.hands += 1;
+        streak.stopped = true;
+        saveStreak();
+        renderStreak();
+        showToast("Tabt call – stop for i dag");
+      });
+
+      document.getElementById("streakUndoBtn").addEventListener("click", function () {
+        if (!streak.history.length) return;
+        const prev = streak.history.pop();
+        streak.bankroll = prev.bankroll;
+        streak.ante = prev.ante;
+        streak.wins = prev.wins;
+        streak.hands = prev.hands;
+        streak.stopped = prev.stopped;
+        saveStreak();
+        renderStreak();
+        showToast("Sidste handling fortrudt");
+      });
+
+      function resetStreakToActiveDay(showMsg) {
+        const def = getDefaultStreakParams();
+        streak = createFreshStreak(def.startBankroll, def.baseAnte, false);
+        saveStreak();
+        renderStreak();
+        if (showMsg) showToast("Stime nulstillet til " + fmtEur(streak.startBankroll));
+      }
+
+      document.getElementById("resetStreakBtn").addEventListener("click", function () {
+        resetStreakToActiveDay(true);
+      });
+
+      document.getElementById("newStreakFromStopBtn").addEventListener("click", function () {
+        resetStreakToActiveDay(true);
+      });
+
+      document.getElementById("logStreakResultBtn").addEventListener("click", function () {
+        const activeDay = getNextActiveDay();
+        if (!activeDay) return;
+        const note = "+50% stime: " + streak.wins + (streak.wins === 1 ? " fuld gevinst" : " fulde gevinster") +
+          " (" + fmtSignedEur(streak.bankroll - streak.startBankroll) + ")";
+        openEditModal(activeDay.day, streak.bankroll, note);
+      });
+
+      document.getElementById("toggleStreakSetupBtn").addEventListener("click", function () {
+        const box = document.getElementById("streakSetupBox");
+        const opening = !box.classList.contains("open");
+        if (opening) {
+          document.getElementById("streakStartInput").value = streak.startBankroll;
+          document.getElementById("streakBaseAnteInput").value = streak.baseAnte;
+        }
+        box.classList.toggle("open");
+      });
+
+      document.getElementById("applyStreakSetupBtn").addEventListener("click", function () {
+        const sVal = Number(document.getElementById("streakStartInput").value);
+        const aVal = Number(document.getElementById("streakBaseAnteInput").value);
+        if (!sVal || sVal < 15) {
+          showToast("Indtast en gyldig startsaldo (min. 15 €)");
+          return;
+        }
+        const fallbackAnte = Math.max(5, floor5(sVal * 0.025));
+        streak = createFreshStreak(sVal, aVal >= 5 ? aVal : fallbackAnte, true);
+        saveStreak();
+        document.getElementById("streakSetupBox").classList.remove("open");
+        renderStreak();
+        showToast("Stime opdateret til " + fmtEur(streak.startBankroll));
+      });
+
+      document.getElementById("syncActiveDayBtn").addEventListener("click", function () {
+        document.getElementById("streakSetupBox").classList.remove("open");
+        resetStreakToActiveDay(true);
+      });
 
       // Event Listeners: Tabs
       document.querySelectorAll("header .seg-btn").forEach(function (btn) {
@@ -1955,6 +2635,7 @@
       document.getElementById("confirmResetBtn").addEventListener("click", function () {
         state = { days: {} };
         saveState();
+        resetStreakToActiveDay(false);
         renderAll();
         closeResetModal();
         showToast("Challenge nulstillet");
@@ -1962,6 +2643,7 @@
 
       // Initialize
       const loadedFromLocal = loadStateSync();
+      initStreak();
       renderAll();
 
       // If localStorage was empty, check IndexedDB fallback
