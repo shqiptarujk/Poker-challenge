@@ -1376,6 +1376,8 @@
             <button class="btn btn-outline btn-sm" id="streakUndoBtn" disabled>Fortryd</button>
           </div>
 
+          <button class="btn btn-secondary btn-sm" id="streakCashoutBtn" style="margin-top: 8px;" disabled>Stop &amp; overfør saldo</button>
+
           <details class="ladder-details" id="ladderDetails">
             <summary class="ladder-summary">
               <span id="ladderSummaryTitle">Se 10-hånds stime-plan (fra 500 €)</span>
@@ -1774,6 +1776,7 @@
       let currentTab = "overview";
       let currentFilter = "all";
       let editingDay = null;
+      let editingFromStreak = false;
       let localAvailable = false;
 
       // Check localStorage availability
@@ -1902,6 +1905,13 @@
       }
 
       function getCurrentBankroll() {
+        const activeDay = getNextActiveDay();
+        if (activeDay) {
+          const activeRec = getDayRecord(activeDay.day);
+          if (activeRec.actual !== null && activeRec.actual !== "" && !isNaN(Number(activeRec.actual))) {
+            return Number(activeRec.actual);
+          }
+        }
         const done = getCompletedDays();
         if (done.length === 0) return START_BANKROLL;
         const latest = done[done.length - 1];
@@ -1937,9 +1947,10 @@
       }
 
       function createFreshStreak(startBankroll, baseAnte, custom) {
-        const safeBankroll = Math.max(15, Number(startBankroll) || START_BANKROLL);
-        const maxAnte = Math.max(5, floor5(safeBankroll / 3));
-        const safeAnte = Math.max(5, Math.min(floor5(Number(baseAnte) || 10), maxAnte));
+        const parsedBankroll = Number(startBankroll);
+        const safeBankroll = isNaN(parsedBankroll) ? START_BANKROLL : Math.max(0, parsedBankroll);
+        const maxAnte = floor5(safeBankroll / 3);
+        const safeAnte = maxAnte < 5 ? 0 : Math.max(5, Math.min(floor5(Number(baseAnte) || 10), maxAnte));
         return {
           startBankroll: safeBankroll,
           baseAnte: safeAnte,
@@ -2058,6 +2069,15 @@
         document.getElementById("streakLostCallBtn").disabled = disabled;
         document.getElementById("streakUndoBtn").disabled = streak.history.length === 0;
 
+        const cashoutBtn = document.getElementById("streakCashoutBtn");
+        const activeDayForCashout = getNextActiveDay();
+        const canCashout = !streak.stopped && streak.hands > 0 && !!activeDayForCashout;
+        cashoutBtn.disabled = !canCashout;
+        cashoutBtn.style.display = streak.stopped ? "none" : "inline-flex";
+        cashoutBtn.textContent = canCashout
+          ? ("Stop & overfør " + fmtEur(streak.bankroll) + " til Dag " + activeDayForCashout.day)
+          : "Stop & overfør saldo";
+
         if (streak.stopped) {
           stopBanner.classList.add("show");
           const daysReached = SCHEDULE.filter(function (d) { return streak.bankroll >= d.target; }).length;
@@ -2144,7 +2164,7 @@
                   '<span class="badge badge-blue">Aktiv dag</span>' +
                   '<span class="focus-day-title">Dag ' + activeDay.day + '</span>' +
                 '</div>' +
-                '<span class="focus-hint">Næste skridt</span>' +
+                '<span class="focus-hint">' + (function () { var ar = getDayRecord(activeDay.day); return (ar.actual !== null && ar.actual !== "" && !isNaN(Number(ar.actual))) ? ("Saldo: " + fmtEur(Number(ar.actual))) : "Næste skridt"; })() + '</span>' +
               '</div>' +
               '<div class="metrics-grid">' +
                 '<div class="metric-box">' +
@@ -2233,7 +2253,7 @@
                 '</div>';
             }
             if (hasNote) {
-              extraHtml += '<div class="day-note">' + escapeHTML(rec.note.trim()) + '</div>';
+              extraHtml += '<div class="day-note">' + escapeHTML(rec.note.trim()).replace(/\n/g, "<br>") + '</div>';
             }
             extraHtml += '</div>';
           }
@@ -2318,13 +2338,15 @@
           const r = getDayRecord(d.day);
           const hasActual = r.actual !== null && r.actual !== "" && !isNaN(Number(r.actual));
           const shownVal = hasActual ? Number(r.actual) : d.target;
+          const valColor = shownVal < d.start ? "var(--ios-red)" : "var(--ios-green)";
+          const statusTag = r.done ? "" : ' <span style="font-weight:600; color:var(--ios-orange); font-size:11.5px;">· I gang</span>';
           lHtml +=
             '<div class="log-item">' +
               '<div class="log-top">' +
-                '<strong>Dag ' + d.day + (r.date ? ' <span style="font-weight:500; color:var(--text-tertiary); font-size:12.5px;">(' + fmtDateDK(r.date) + ')</span>' : "") + '</strong>' +
-                '<strong style="color: var(--ios-green);">' + fmtEur(shownVal) + '</strong>' +
+                '<strong>Dag ' + d.day + (r.date ? ' <span style="font-weight:500; color:var(--text-tertiary); font-size:12.5px;">(' + fmtDateDK(r.date) + ')</span>' : "") + statusTag + '</strong>' +
+                '<strong style="color: ' + valColor + ';">' + fmtEur(shownVal) + '</strong>' +
               '</div>' +
-              (r.note && r.note.trim() ? '<div class="day-note">' + escapeHTML(r.note.trim()) + '</div>' : '<div class="day-note" style="color: var(--text-tertiary);">Mål: ' + fmtEur(d.target) + '</div>') +
+              (r.note && r.note.trim() ? '<div class="day-note">' + escapeHTML(r.note.trim()).replace(/\n/g, "<br>") + '</div>' : '<div class="day-note" style="color: var(--text-tertiary);">Mål: ' + fmtEur(d.target) + '</div>') +
             '</div>';
         }
         logEl.innerHTML = lHtml;
@@ -2345,11 +2367,16 @@
       function toggleDayDone(dayNum, forceState) {
         const key = String(dayNum);
         const existing = getDayRecord(dayNum);
+        const dayObj = SCHEDULE.find(function (x) { return x.day === dayNum; });
         const nextDone = typeof forceState === "boolean" ? forceState : !existing.done;
+        let nextActual = existing.actual;
+        if (nextDone && dayObj && nextActual !== null && nextActual !== "" && Number(nextActual) < dayObj.target) {
+          nextActual = null;
+        }
 
         state.days[key] = {
           done: nextDone,
-          actual: existing.actual,
+          actual: nextActual,
           note: existing.note || "",
           date: nextDone ? (existing.date || todayISO()) : existing.date
         };
@@ -2359,8 +2386,9 @@
         showToast(nextDone ? ("Dag " + dayNum + " gemt som gennemført") : ("Dag " + dayNum + " markeret som ikke gennemført"));
       }
 
-      function openEditModal(dayNum, prefillActual, prefillNote) {
+      function openEditModal(dayNum, prefillActual, prefillNote, fromStreak) {
         editingDay = dayNum;
+        editingFromStreak = !!fromStreak;
         const d = SCHEDULE.find(function (x) { return x.day === dayNum; });
         const rec = getDayRecord(dayNum);
 
@@ -2374,8 +2402,15 @@
         document.getElementById("modalActualInput").value = hasPrefill
           ? String(Math.round(prefillActual))
           : ((rec.actual !== null && rec.actual !== "") ? rec.actual : "");
-        document.getElementById("modalDateInput").value = rec.date || todayISO();
-        document.getElementById("modalNoteInput").value = prefillNote ? prefillNote : (rec.note || "");
+        document.getElementById("modalDateInput").value = todayISO();
+        if (!hasPrefill && rec.date) {
+          document.getElementById("modalDateInput").value = rec.date;
+        }
+        let combinedNote = rec.note || "";
+        if (prefillNote) {
+          combinedNote = combinedNote.trim() ? (combinedNote.trim() + "\n" + prefillNote) : prefillNote;
+        }
+        document.getElementById("modalNoteInput").value = combinedNote;
 
         const modal = document.getElementById("editModal");
         modal.classList.add("open");
@@ -2387,6 +2422,7 @@
         modal.classList.remove("open");
         modal.setAttribute("aria-hidden", "true");
         editingDay = null;
+        editingFromStreak = false;
       }
 
       function saveEditModal() {
@@ -2395,6 +2431,7 @@
         const actualRaw = document.getElementById("modalActualInput").value.trim();
         const dateVal = document.getElementById("modalDateInput").value;
         const noteVal = document.getElementById("modalNoteInput").value.trim();
+        const wasFromStreak = editingFromStreak;
 
         state.days[String(editingDay)] = {
           done: done,
@@ -2404,8 +2441,11 @@
         };
 
         saveState();
+        if (wasFromStreak) {
+          resetStreakToActiveDay(false);
+        }
         renderAll();
-        showToast("Dag " + editingDay + " opdateret");
+        showToast(wasFromStreak ? ("Saldo overført til Dag " + editingDay) : ("Dag " + editingDay + " opdateret"));
         closeEditModal();
       }
 
@@ -2489,9 +2529,20 @@
       document.getElementById("logStreakResultBtn").addEventListener("click", function () {
         const activeDay = getNextActiveDay();
         if (!activeDay) return;
-        const note = "+50% stime: " + streak.wins + (streak.wins === 1 ? " fuld gevinst" : " fulde gevinster") +
+        const note = "+50% stime (tabt call): " + streak.wins + (streak.wins === 1 ? " fuld gevinst" : " fulde gevinster") +
           " (" + fmtSignedEur(streak.bankroll - streak.startBankroll) + ")";
-        openEditModal(activeDay.day, streak.bankroll, note);
+        openEditModal(activeDay.day, streak.bankroll, note, true);
+      });
+
+      document.getElementById("streakCashoutBtn").addEventListener("click", function () {
+        const activeDay = getNextActiveDay();
+        if (!activeDay || streak.hands === 0 || streak.stopped) return;
+        const delta = streak.bankroll - streak.startBankroll;
+        const handsLabel = streak.hands + (streak.hands === 1 ? " hånd" : " hænder");
+        const prefix = delta > 0 ? "Cash-out" : "Stoppet manuelt";
+        const winsPart = streak.wins > 0 ? (", " + streak.wins + (streak.wins === 1 ? " fuld gevinst" : " fulde gevinster")) : "";
+        const note = prefix + " efter " + handsLabel + winsPart + " (" + fmtSignedEur(delta) + ")";
+        openEditModal(activeDay.day, streak.bankroll, note, true);
       });
 
       document.getElementById("toggleStreakSetupBtn").addEventListener("click", function () {
