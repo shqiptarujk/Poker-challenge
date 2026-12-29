@@ -25,6 +25,7 @@
       --surface-green: #EAF9EE;
       --surface-red: #FFF1F0;
       --surface-orange: #FFF6E8;
+      --surface-purple: #F2F1FF;
       --border: rgba(60, 60, 67, 0.10);
       --border-strong: rgba(60, 60, 67, 0.16);
       --text-primary: #1C1C1E;
@@ -39,6 +40,7 @@
       --ios-green-soft: #E8F8ED;
       --ios-orange: #F08A00;
       --ios-purple: #5856D6;
+      --ios-purple-active: #4644B8;
       --ios-red: #FF3B30;
       --ios-red-soft: #FFEBE9;
       --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.045), 0 1px 2px rgba(0, 0, 0, 0.03);
@@ -65,7 +67,7 @@
       overscroll-behavior-y: none;
     }
 
-    button, input, textarea {
+    button, input, textarea, select {
       font-family: inherit;
     }
 
@@ -153,6 +155,10 @@
       border-radius: 11px;
       padding: 3px;
       gap: 2px;
+    }
+
+    .segmented.cols-4 {
+      grid-template-columns: repeat(4, 1fr);
     }
 
     .seg-btn {
@@ -316,7 +322,12 @@
       color: var(--ios-orange);
     }
 
-    /* Active Session Header & Reference Strip */
+    .badge-purple {
+      background: var(--surface-purple);
+      color: var(--ios-purple);
+    }
+
+    /* Active Session Header */
     .session-header {
       display: flex;
       align-items: center;
@@ -368,8 +379,95 @@
       gap: 8px;
       font-size: 12.5px;
       color: var(--text-secondary);
-      margin-bottom: 12px;
+      margin-bottom: 11px;
       flex-wrap: wrap;
+    }
+
+    /* Compact AA Bonus Toggle Row */
+    .bonus-toggle-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface-purple);
+      border: 1px solid rgba(88, 86, 214, 0.18);
+      border-radius: 13px;
+      padding: 9px 12px;
+      margin-bottom: 12px;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .bonus-toggle-bar.is-off {
+      background: var(--surface-secondary);
+      border-color: rgba(60, 60, 67, 0.08);
+    }
+
+    .bonus-toggle-info {
+      min-width: 0;
+    }
+
+    .bonus-toggle-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ios-purple);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .bonus-toggle-bar.is-off .bonus-toggle-title {
+      color: var(--text-secondary);
+    }
+
+    .bonus-toggle-sub {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      margin-top: 1px;
+    }
+
+    /* iOS Switch */
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 46px;
+      height: 27px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background-color: #D1D1D6;
+      transition: 0.2s;
+      border-radius: 999px;
+    }
+
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 23px;
+      width: 23px;
+      left: 2px;
+      bottom: 2px;
+      background-color: white;
+      transition: 0.2s;
+      border-radius: 50%;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.18);
+    }
+
+    .switch input:checked + .slider {
+      background-color: var(--ios-purple);
+    }
+
+    .switch input:checked + .slider:before {
+      transform: translateX(19px);
     }
 
     /* Metrics Grid */
@@ -418,11 +516,12 @@
     }
 
     .metric-val {
-      font-size: 20px;
+      font-size: 19px;
       font-weight: 800;
       letter-spacing: -0.025em;
       color: var(--text-primary);
       font-variant-numeric: tabular-nums;
+      line-height: 1.15;
     }
 
     .metric-sub {
@@ -468,6 +567,7 @@
     }
 
     .ref-val.green { color: var(--ios-green); }
+    .ref-val.red { color: var(--ios-red); }
     .ref-val.purple { color: var(--ios-purple); }
 
     /* Buttons */
@@ -475,14 +575,14 @@
       width: 100%;
       border: none;
       border-radius: var(--radius-md);
-      padding: 14px 16px;
-      font-size: 15.5px;
+      padding: 14px 14px;
+      font-size: 15px;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 7px;
       transition: transform 0.1s ease, background 0.15s ease, opacity 0.15s ease;
     }
 
@@ -496,8 +596,8 @@
     }
 
     .btn-sm {
-      padding: 11px 12px;
-      font-size: 14px;
+      padding: 11px 10px;
+      font-size: 13.5px;
       border-radius: 12px;
     }
 
@@ -519,6 +619,17 @@
 
     .btn-green:active {
       background: var(--ios-green-active);
+    }
+
+    .btn-purple {
+      background: var(--ios-purple);
+      color: #FFFFFF;
+      box-shadow: 0 2px 8px rgba(88, 86, 214, 0.26);
+      margin-top: 8px;
+    }
+
+    .btn-purple:active {
+      background: var(--ios-purple-active);
     }
 
     .btn-secondary {
@@ -567,14 +678,14 @@
 
     .session-setup-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
       margin-bottom: 10px;
     }
 
     .session-setup label {
       display: block;
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 600;
       color: var(--text-secondary);
       margin-bottom: 4px;
@@ -584,8 +695,8 @@
       width: 100%;
       border: 1px solid var(--border-strong);
       border-radius: 10px;
-      padding: 9px 10px;
-      font-size: 15px;
+      padding: 9px 8px;
+      font-size: 14.5px;
       background: var(--surface);
       color: var(--text-primary);
       outline: none;
@@ -618,6 +729,99 @@
       margin-bottom: 12px;
     }
 
+    /* Bonus Picker Grid inside Modal */
+    .bonus-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .bonus-opt {
+      appearance: none;
+      text-align: left;
+      background: var(--surface-secondary);
+      border: 1.5px solid transparent;
+      border-radius: 13px;
+      padding: 10px 11px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .bonus-opt.selected {
+      background: var(--surface-purple);
+      border-color: var(--ios-purple);
+      box-shadow: 0 2px 8px rgba(88, 86, 214, 0.14);
+    }
+
+    .bonus-opt-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 6px;
+      margin-bottom: 3px;
+    }
+
+    .bonus-opt-mult {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--ios-purple);
+    }
+
+    .bonus-opt-amt {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ios-green);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .bonus-opt-name {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.25;
+    }
+
+    .bonus-calc-box {
+      background: var(--surface-green);
+      border: 1px solid rgba(40, 180, 70, 0.24);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      font-size: 13px;
+      color: var(--text-primary);
+    }
+
+    .bonus-calc-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 5px;
+    }
+
+    .bonus-calc-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .bonus-calc-total {
+      border-top: 1px solid rgba(40, 180, 70, 0.22);
+      padding-top: 7px;
+      margin-top: 7px;
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .select-input {
+      width: 100%;
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 14.5px;
+      background: var(--surface-secondary);
+      color: var(--text-primary);
+      outline: none;
+    }
+
     /* Ladder Table */
     .ladder-details {
       margin-top: 14px;
@@ -641,8 +845,15 @@
       display: none;
     }
 
+    .ladder-note {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      margin-top: 6px;
+      line-height: 1.35;
+    }
+
     .ladder-table-wrap {
-      margin-top: 10px;
+      margin-top: 8px;
       border-radius: 12px;
       overflow: hidden;
       border: 1px solid var(--border);
@@ -651,7 +862,7 @@
     .ladder-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 12.5px;
+      font-size: 12px;
     }
 
     .ladder-table th {
@@ -659,17 +870,18 @@
       color: var(--text-secondary);
       font-weight: 600;
       text-align: right;
-      padding: 8px 8px;
-      font-size: 11px;
+      padding: 8px 6px;
+      font-size: 10.5px;
     }
 
     .ladder-table th:first-child,
     .ladder-table td:first-child {
       text-align: left;
+      padding-left: 8px;
     }
 
     .ladder-table td {
-      padding: 7.5px 8px;
+      padding: 7.5px 6px;
       text-align: right;
       border-top: 1px solid rgba(60, 60, 67, 0.06);
       font-variant-numeric: tabular-nums;
@@ -726,7 +938,7 @@
     .history-left {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       flex-wrap: wrap;
     }
 
@@ -769,6 +981,13 @@
       padding: 8px 10px;
       gap: 8px;
       flex-wrap: wrap;
+    }
+
+    .history-bonus-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
     }
 
     .history-note {
@@ -836,6 +1055,10 @@
       background: var(--surface-red);
     }
 
+    .rule-item.purple {
+      background: var(--surface-purple);
+    }
+
     .rule-item strong {
       display: block;
       color: var(--text-primary);
@@ -848,6 +1071,10 @@
       grid-template-columns: repeat(5, 1fr);
       gap: 6px;
       margin-top: 10px;
+    }
+
+    .payout-grid.cols-3 {
+      grid-template-columns: repeat(3, 1fr);
     }
 
     .payout-box {
@@ -863,6 +1090,10 @@
       font-weight: 800;
       color: var(--ios-blue);
       letter-spacing: -0.02em;
+    }
+
+    .payout-mult.purple {
+      color: var(--ios-purple);
     }
 
     .payout-hand {
@@ -1037,7 +1268,7 @@
       padding: 10px 18px calc(22px + env(safe-area-inset-bottom)) 18px;
       box-shadow: 0 -8px 32px rgba(0, 0, 0, 0.16);
       animation: slideUp 0.22s cubic-bezier(0.22, 1, 0.36, 1);
-      max-height: 90vh;
+      max-height: 92vh;
       overflow-y: auto;
     }
 
@@ -1058,7 +1289,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 14px;
+      margin-bottom: 10px;
     }
 
     .sheet-title {
@@ -1083,7 +1314,7 @@
     }
 
     .field {
-      margin-bottom: 14px;
+      margin-bottom: 13px;
     }
 
     .field label {
@@ -1209,19 +1440,35 @@
 
           <div class="session-meta-bar">
             <span id="sessionStatusMeta">Hånd 1 · 0 fulde gevinster i træk</span>
-            <span id="sessionStartMeta">Start: 500 € · Grund-Ante 10 €</span>
+            <span id="sessionStartMeta">Start: 500 € · Ante 10 € + Bonus 5 €</span>
+          </div>
+
+          <!-- AA Bonus Toggle Bar -->
+          <div class="bonus-toggle-bar" id="bonusToggleBar">
+            <div class="bonus-toggle-info">
+              <div class="bonus-toggle-title" id="bonusToggleTitle">AA Bonus aktiv · 5 € pr. hånd</div>
+              <div class="bonus-toggle-sub" id="bonusToggleSub">Trækkes automatisk ved tab/fold · 7:1 til 100:1 ved gevinst</div>
+            </div>
+            <label class="switch" aria-label="Slå AA Bonus til eller fra">
+              <input type="checkbox" id="toggleUseBonus" checked />
+              <span class="slider"></span>
+            </label>
           </div>
 
           <!-- Optional Setup Adjustment -->
           <div class="session-setup" id="sessionSetupBox">
             <div class="session-setup-grid">
               <div>
-                <label for="setupStartInput">Session-saldo (€)</label>
+                <label for="setupStartInput">Saldo (€)</label>
                 <input type="number" inputmode="decimal" step="5" id="setupStartInput" />
               </div>
               <div>
-                <label for="setupAnteInput">Grund-Ante (€)</label>
+                <label for="setupAnteInput">Ante (€)</label>
                 <input type="number" inputmode="decimal" step="5" id="setupAnteInput" />
+              </div>
+              <div>
+                <label for="setupBonusInput">Bonus (€)</label>
+                <input type="number" inputmode="decimal" step="5" id="setupBonusInput" />
               </div>
             </div>
             <div class="btn-grid-2" style="margin-top: 0;">
@@ -1243,9 +1490,9 @@
           <!-- 4 Primary Live Metrics -->
           <div class="metrics-grid">
             <div class="metric-box highlight-blue">
-              <div class="metric-label">Næste Ante</div>
-              <div class="metric-val blue" id="liveAnte">10 €</div>
-              <div class="metric-sub" id="liveCallRisk">Call: 20 € · Risiko: 30 €</div>
+              <div class="metric-label" id="liveStakeLabel">Ante + Bonus</div>
+              <div class="metric-val blue" id="liveStakeVal">10 € + 5 €</div>
+              <div class="metric-sub" id="liveCallRisk">Call: 20 € · Risiko: 35 €</div>
             </div>
             <div class="metric-box">
               <div class="metric-label">Live saldo</div>
@@ -1253,43 +1500,45 @@
               <div class="metric-sub" id="liveDelta">0 € i denne session</div>
             </div>
             <div class="metric-box goal">
-              <div class="metric-label">Ved fuld gevinst (+3×)</div>
-              <div class="metric-val green" id="liveIfWin">530 €</div>
-              <div class="metric-sub" id="liveNextPreview">Næste Ante → 15 €</div>
+              <div class="metric-label" id="liveWinLabel">Ved gevinst (uden bonus)</div>
+              <div class="metric-val green" id="liveIfWin">525 €</div>
+              <div class="metric-sub" id="liveNextPreview">Næste: 15 € + 5 €</div>
             </div>
             <div class="metric-box" id="liveLoseBox">
               <div class="metric-label">Ved tabt call (stop)</div>
-              <div class="metric-val" id="liveIfLose">470 €</div>
-              <div class="metric-sub" id="liveLoseDelta">-30 € ift. start</div>
+              <div class="metric-val" id="liveIfLose">465 €</div>
+              <div class="metric-sub" id="liveLoseDelta">-35 € ift. start</div>
             </div>
           </div>
 
-          <!-- Compact Reference Strip (Bonus, +10% target, 1/3 cap) -->
+          <!-- Compact Reference Strip -->
           <div class="ref-strip">
             <div class="ref-item">
               <div class="ref-label">+10% mål</div>
               <div class="ref-val green" id="refTenPct">550 €</div>
             </div>
             <div class="ref-item">
-              <div class="ref-label">Bonus (1,25%)</div>
-              <div class="ref-val purple" id="refBonus">5 €</div>
+              <div class="ref-label">Bonus netto</div>
+              <div class="ref-val purple" id="refBonusNet">0 €</div>
             </div>
             <div class="ref-item">
-              <div class="ref-label">1/3-loft</div>
-              <div class="ref-val" id="refCap">165 €</div>
+              <div class="ref-label">Max Ante</div>
+              <div class="ref-val" id="refCap">140 €</div>
             </div>
           </div>
 
           <!-- Live Controls -->
-          <button class="btn btn-green" id="btnFullWin">Fuld gevinst (+3× Ante → +50% pres)</button>
+          <button class="btn btn-green" id="btnFullWin">Fuld gevinst (+25 € → +50% pres)</button>
+
+          <button class="btn btn-purple" id="btnBonusWin">★ Vandt AA Bonus! (vælg hånd)</button>
 
           <div class="btn-grid-2">
-            <button class="btn btn-soft btn-sm" id="btnSmallWin">Lille gevinst (+1×)</button>
-            <button class="btn btn-soft btn-sm" id="btnFold">Fold (-1× Ante)</button>
+            <button class="btn btn-soft btn-sm" id="btnSmallWin">Lille gevinst (+5 €)</button>
+            <button class="btn btn-soft btn-sm" id="btnFold">Fold (-15 €)</button>
           </div>
 
           <div class="btn-grid-2">
-            <button class="btn btn-danger btn-sm" id="btnLostCall">Tabt call (-3× → Stop)</button>
+            <button class="btn btn-danger btn-sm" id="btnLostCall">Tabt call (-35 € → Stop)</button>
             <button class="btn btn-outline btn-sm" id="btnUndo" disabled>Fortryd</button>
           </div>
 
@@ -1301,14 +1550,16 @@
               <span id="ladderSummaryTitle">Se 10-hånds stime-plan (fra 500 €)</span>
               <span style="font-size: 12px; color: var(--text-tertiary);">Vis / skjul ▾</span>
             </summary>
+            <div class="ladder-note" id="ladderNote"></div>
             <div class="ladder-table-wrap">
               <table class="ladder-table">
                 <thead>
-                  <tr>
+                  <tr id="ladderHeadRow">
                     <th>Hånd</th>
                     <th>Ante</th>
+                    <th>Bonus</th>
                     <th>Ved gevinst</th>
-                    <th>Ved tab (stop)</th>
+                    <th>Ved tab</th>
                   </tr>
                 </thead>
                 <tbody id="ladderBody"></tbody>
@@ -1335,20 +1586,20 @@
             <span class="badge badge-green">Stime-model</span>
           </div>
           <p class="rule-intro">
-            Ved kun at hæve Anten med 50% (ikke 100%) låser du automatisk mere af gevinsten fast for hver hånd. Allerede fra Hånd 3 spiller du på husets penge.
+            Ved kun at hæve Anten med 50% (ikke 100%) låser du automatisk mere af gevinsten fast for hver hånd. Når AA Bonus er slået til, følger bonussen med som halvdelen af Anten (rundet ned til 0 eller 5) og tælles automatisk med i hver hånd.
           </p>
           <div class="rule-list">
             <div class="rule-item green">
               <strong>Fuld gevinst (dealer kvalificerer, +3× Ante)</strong>
-              Gang din nuværende Ante med <strong>1,5</strong> og rund ned til nærmeste 0 eller 5.
+              Gang din nuværende Ante med <strong>1,5</strong> og rund ned til nærmeste 0 eller 5. Er AA Bonus aktiv, fratrækkes bonusindsatsen automatisk, når bonussen ikke rammer.
+            </div>
+            <div class="rule-item purple">
+              <strong>Når AA Bonus rammer (Par i Es eller bedre på floppet)</strong>
+              Husk altid at <strong>Calle</strong> for at indløse bonusgevinsten! Tryk på <em>★ Vandt AA Bonus!</em> og vælg både bonus-hånden (7:1 til 100:1) og hovedhåndens udfald – så regner appen hele hånden ud på én gang uden dobbelttælling.
             </div>
             <div class="rule-item">
               <strong>Lille gevinst (+1× Ante) eller Fold</strong>
-              Hold samme Ante – pres kun indsatsen efter fulde gevinster.
-            </div>
-            <div class="rule-item">
-              <strong>1/3-loftet på bordet</strong>
-              Din Ante må aldrig overstige <strong>1/3 af din aktuelle saldo</strong>, så du altid har råd til at lægge 2× Ante på et call.
+              Hold samme Ante – pres kun indsatsen efter fulde gevinster. Bonusindsatsen trækkes automatisk med ved fold og tab.
             </div>
             <div class="rule-item red">
               <strong>Stop ved første tabte call</strong>
@@ -1427,42 +1678,43 @@
 
         <div class="card">
           <div class="rule-head">
-            <h2 class="section-title">Sessions- &amp; stop-regler</h2>
-            <span class="badge badge-blue">Disciplin</span>
+            <h2 class="section-title">Udbetalingstabeller</h2>
+            <span class="badge badge-orange">Evolution Standard</span>
           </div>
           <div class="rule-list">
-            <div class="rule-item">
-              <strong>Jagt aldrig et tab</strong>
-              Hæv kun indsatsen ved fulde gevinster – aldrig efter en tabt hånd. Når et call taber, afsluttes sessionen.
+            <div class="rule-item purple">
+              <strong>AA Bonus (første 5 kort · kræver Call)</strong>
+              Betales uanset om dealeren slår dig eller ej:
+              <div class="payout-grid cols-3">
+                <div class="payout-box">
+                  <div class="payout-mult purple">7:1</div>
+                  <div class="payout-hand">AA / 2 par / 3 ens / Str.</div>
+                </div>
+                <div class="payout-box">
+                  <div class="payout-mult purple">20:1</div>
+                  <div class="payout-hand">Flush</div>
+                </div>
+                <div class="payout-box">
+                  <div class="payout-mult purple">30:1</div>
+                  <div class="payout-hand">Fuldt hus</div>
+                </div>
+                <div class="payout-box">
+                  <div class="payout-mult purple">40:1</div>
+                  <div class="payout-hand">Fire ens</div>
+                </div>
+                <div class="payout-box">
+                  <div class="payout-mult purple">50:1</div>
+                  <div class="payout-hand">Str. Flush</div>
+                </div>
+                <div class="payout-box">
+                  <div class="payout-mult purple">100:1</div>
+                  <div class="payout-hand">Royal Flush</div>
+                </div>
+              </div>
             </div>
             <div class="rule-item">
-              <strong>Frivillig stop på kolde kort eller i plus</strong>
-              Får du en stribe kolde kort og bare folder Ante væk – eller vil du låse en god stime inde – så tryk <em>Afslut &amp; overfør saldo</em> og gem status uden at forcere.
-            </div>
-            <div class="rule-item">
-              <strong>Sikrings-milepæl på forhånd</strong>
-              Beslut på forhånd, om du kører fuldt ud til 100.000 €, eller trækker de oprindelige 500 € ud ved f.eks. 1.500–2.000 €, så resten af rejsen er gratis.
-            </div>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="rule-head">
-            <h2 class="section-title">Indsats- &amp; bordregler</h2>
-            <span class="badge badge-orange">Før start</span>
-          </div>
-          <div class="rule-list">
-            <div class="rule-item">
-              <strong>Grund-Ante (2,5%) – altid rundet ned</strong>
-              Et call koster 2× Ante, så hver callet hånd risikerer reelt <strong>7,5%</strong> af bankrollen (op til <strong>8,75%</strong> inkl. Bonus) på første hånd.
-            </div>
-            <div class="rule-item">
-              <strong>Vær opmærksom på AA Bonus (1,25%)</strong>
-              Hovedspillet har ca. 2,2% house edge, mens AA Bonus typisk ligger over 6%. Hold dig til beløbet i beregneren – eller spring bonussen over for højere overlevelseschance.
-            </div>
-            <div class="rule-item">
-              <strong>Tjek bordets Ante-udbetalingstabel</strong>
-              Spil kun på et standardbord med disse udbetalinger på Ante:
+              <strong>Hovedspil Ante-udbetaling (ved vundet hånd)</strong>
+              Call betaler altid 1:1 (hvis dealer kvalificerer):
               <div class="payout-grid">
                 <div class="payout-box">
                   <div class="payout-mult">100:1</div>
@@ -1506,7 +1758,7 @@
           <div class="kpi-card">
             <div class="kpi-label">Bedste stime</div>
             <div class="kpi-value" id="statBestStreak">0 i træk</div>
-            <div class="kpi-sub">Fulde gevinster</div>
+            <div class="kpi-sub" id="statBonusCount">0 bonus-gevinster</div>
           </div>
           <div class="kpi-card">
             <div class="kpi-label">Højeste bankroll</div>
@@ -1576,6 +1828,73 @@
     </main>
   </div>
 
+  <!-- BOTTOM SHEET MODAL: VANDT AA BONUS! -->
+  <div class="modal-backdrop" id="bonusModal" aria-hidden="true">
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="bonusModalTitle">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <h3 class="sheet-title" id="bonusModalTitle">★ Vandt AA Bonus!</h3>
+        <button class="close-btn" id="closeBonusModalBtn" aria-label="Luk">&times;</button>
+      </div>
+      <p style="margin: 0 0 12px 0; font-size: 13px; color: var(--text-secondary); line-height: 1.4;" id="bonusModalSub">
+        Registrerer hele hånden på én gang – både din AA Bonus og hovedhåndens resultat.
+      </p>
+
+      <div class="field" style="margin-bottom: 10px;">
+        <label>1. Hvilken AA Bonus vandt du?</label>
+        <div class="bonus-grid" id="bonusOptionsGrid"></div>
+        <div id="customBonusWrap" style="display: none; margin-top: 8px;">
+          <label for="customBonusInput">Netto bonusgevinst i € (ud over indsats)</label>
+          <input type="number" inputmode="decimal" step="1" class="input" id="customBonusInput" placeholder="F.eks. 125" />
+        </div>
+      </div>
+
+      <div class="field" style="margin-bottom: 12px;">
+        <label>2. Hvordan gik hovedhånden?</label>
+        <div class="segmented cols-4" id="bonusMainOutcomeSeg">
+          <button type="button" class="seg-btn active" data-outcome="full_win">Fuld gevinst</button>
+          <button type="button" class="seg-btn" data-outcome="small_win">Lille gevinst</button>
+          <button type="button" class="seg-btn" data-outcome="push">Push</button>
+          <button type="button" class="seg-btn" data-outcome="lost_call">Tabt call</button>
+        </div>
+      </div>
+
+      <div class="field" id="anteMultField" style="margin-bottom: 12px;">
+        <label for="bonusAnteMultSelect">Ante-udbetaling på hovedhånden</label>
+        <select class="select-input" id="bonusAnteMultSelect">
+          <option value="1">1:1 – Par / To par / 3 ens / Straight</option>
+          <option value="2">2:1 – Flush</option>
+          <option value="3">3:1 – Fuldt hus</option>
+          <option value="10">10:1 – Fire ens</option>
+          <option value="20">20:1 – Straight Flush</option>
+          <option value="100">100:1 – Royal Flush</option>
+        </select>
+      </div>
+
+      <div class="bonus-calc-box" id="bonusCalcBox">
+        <div class="bonus-calc-row">
+          <span id="bonusCalcBonusLabel">AA Bonus (7:1 af 5 €)</span>
+          <strong style="color: var(--ios-purple);" id="bonusCalcBonusVal">+35 €</strong>
+        </div>
+        <div class="bonus-calc-row">
+          <span id="bonusCalcMainLabel">Hovedhånd (Fuld gevinst)</span>
+          <strong id="bonusCalcMainVal">+30 €</strong>
+        </div>
+        <div class="bonus-calc-row bonus-calc-total">
+          <span>Samlet for hånden</span>
+          <span style="color: var(--ios-green);" id="bonusCalcTotalVal">+65 €</span>
+        </div>
+        <div class="bonus-calc-row" style="font-size: 12px; color: var(--text-secondary); margin-top: 4px;">
+          <span id="bonusCalcNextSaldo">Ny saldo: 565 €</span>
+          <span id="bonusCalcNextStake">Næste: 15 € + 5 €</span>
+        </div>
+      </div>
+
+      <button class="btn btn-purple" style="margin-top: 0;" id="confirmBonusBtn">Gem bonus-hånd (+65 €)</button>
+      <button class="btn btn-soft" id="cancelBonusBtn" style="margin-top: 8px;">Annuller</button>
+    </div>
+  </div>
+
   <!-- BOTTOM SHEET MODAL: AFSLUT & OVERFØR SESSION -->
   <div class="modal-backdrop" id="finishModal" aria-hidden="true">
     <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="finishModalTitle">
@@ -1588,14 +1907,14 @@
       <div class="metrics-grid" id="finishModalSummary" style="margin-bottom: 14px;"></div>
 
       <div class="field">
-        <label for="finishSaldoInput">Faktisk slutsaldo i € (kan rettes ved bonus/flush)</label>
+        <label for="finishSaldoInput">Faktisk slutsaldo i € (kan rettes ved afvigelser)</label>
         <input type="number" inputmode="decimal" step="1" class="input" id="finishSaldoInput" />
-        <div class="field-hint" id="finishNextAnteHint">Næste session starter med Ante: 10 €</div>
+        <div class="field-hint" id="finishNextAnteHint">Næste session: Ante 10 € · Bonus 5 €</div>
       </div>
 
       <div class="field">
         <label for="finishNoteInput">Note (valgfrit)</label>
-        <textarea class="textarea" id="finishNoteInput" placeholder="F.eks. kolde kort, 3 fulde gevinster, flush på hånden..."></textarea>
+        <textarea class="textarea" id="finishNoteInput" placeholder="F.eks. kolde kort, 3 fulde gevinster, Flush bonus..."></textarea>
       </div>
 
       <button class="btn btn-primary" id="confirmFinishBtn">Gem &amp; afslut session</button>
@@ -1655,38 +1974,81 @@
       const TARGET_BANKROLL = 100000;
       const MILESTONES = [1000, 2500, 5000, 10000, 25000, 50000, 100000];
 
+      // Standard Evolution Live Casino Hold'em AA Bonus paytable
+      const BONUS_HANDS = [
+        { id: "aa_straight", name: "AA / 2 par / 3 ens / Str.", shortName: "AA–Straight", mult: 7, defaultAnteMult: 1 },
+        { id: "flush", name: "Flush", shortName: "Flush", mult: 20, defaultAnteMult: 2 },
+        { id: "full_house", name: "Fuldt hus", shortName: "Fuldt hus", mult: 30, defaultAnteMult: 3 },
+        { id: "four_kind", name: "Fire ens", shortName: "Fire ens", mult: 40, defaultAnteMult: 10 },
+        { id: "str_flush", name: "Straight Flush", shortName: "Str. Flush", mult: 50, defaultAnteMult: 20 },
+        { id: "royal_flush", name: "Royal Flush", shortName: "Royal Flush", mult: 100, defaultAnteMult: 100 },
+        { id: "custom", name: "Andet beløb", shortName: "Andet", mult: 0, defaultAnteMult: 1 }
+      ];
+
       // Always round DOWN to nearest 0 or 5
       function floor5(value) {
         return Math.floor((value + 1e-9) / 5) * 5;
       }
 
-      function calcBaseAnte(bankroll) {
-        const maxAnte = floor5(bankroll / 3);
-        if (maxAnte < 5) return 0;
-        const raw = floor5(bankroll * 0.025);
-        return Math.max(5, Math.min(raw, maxAnte));
+      function calcBonusForAnte(ante, bankroll, useBonus) {
+        if (!useBonus || ante <= 0) return 0;
+        const desired = Math.max(5, floor5(ante * 0.5));
+        const room = floor5(bankroll - ante * 3);
+        if (room < 5) return 0;
+        return Math.min(desired, room);
       }
 
-      function calcBonus(bankroll) {
-        return Math.max(0, floor5(bankroll * 0.0125));
+      function capAnteAndBonus(desiredAnte, bankroll, useBonus, desiredBonus) {
+        if (!useBonus) {
+          const maxA = floor5(bankroll / 3);
+          if (maxA < 5) return { ante: 0, bonus: 0 };
+          return { ante: Math.max(5, Math.min(floor5(desiredAnte), maxA)), bonus: 0 };
+        }
+        let a = Math.max(5, floor5(desiredAnte));
+        const explicitBonus = (typeof desiredBonus === "number" && !isNaN(desiredBonus) && desiredBonus >= 5)
+          ? floor5(desiredBonus)
+          : null;
+        while (a >= 5) {
+          const b = explicitBonus !== null ? explicitBonus : Math.max(5, floor5(a * 0.5));
+          if (a * 3 + b <= bankroll) {
+            return { ante: a, bonus: b };
+          }
+          if (a * 3 + 5 <= bankroll) {
+            return { ante: a, bonus: Math.min(b, floor5(bankroll - a * 3)) };
+          }
+          a -= 5;
+        }
+        // Fallback if bankroll < 20 € (can't afford 5 Ante + 10 Call + 5 Bonus)
+        const maxA = floor5(bankroll / 3);
+        if (maxA >= 5) return { ante: maxA, bonus: 0 };
+        return { ante: 0, bonus: 0 };
+      }
+
+      function calcBaseStakes(bankroll, useBonus) {
+        const rawAnte = Math.max(5, floor5(bankroll * 0.025));
+        return capAnteAndBonus(rawAnte, bankroll, useBonus, null);
+      }
+
+      function computeNextPressStakes(currentAnte, nextBankroll, useBonus) {
+        const pressedAnte = Math.max(5, floor5(currentAnte * 1.5));
+        return capAnteAndBonus(pressedAnte, nextBankroll, useBonus, null);
+      }
+
+      function calcMaxAnte(bankroll, useBonus) {
+        if (!useBonus) return Math.max(0, floor5(bankroll / 3));
+        // Max Ante where 3*A + max(5, floor5(A/2)) <= bankroll
+        let a = floor5(bankroll / 3);
+        while (a >= 5) {
+          const b = Math.max(5, floor5(a * 0.5));
+          if (a * 3 + b <= bankroll) return a;
+          a -= 5;
+        }
+        return 0;
       }
 
       function calcTenPctTarget(bankroll) {
         if (bankroll >= TARGET_BANKROLL) return TARGET_BANKROLL;
         return Math.min(TARGET_BANKROLL, floor5(bankroll * 1.10));
-      }
-
-      function computeNextPressAnte(currentAnte, nextBankroll) {
-        const maxAnte = floor5(nextBankroll / 3);
-        if (maxAnte < 5) return 0;
-        const pressed = floor5(currentAnte * 1.5);
-        return Math.max(5, Math.min(pressed, maxAnte));
-      }
-
-      function capAnteToBankroll(currentAnte, nextBankroll) {
-        const maxAnte = floor5(nextBankroll / 3);
-        if (maxAnte < 5) return 0;
-        return Math.max(5, Math.min(currentAnte, maxAnte));
       }
 
       // Danish formatters
@@ -1730,24 +2092,34 @@
           .replace(/'/g, "&#39;");
       }
 
-      function createFreshLive(bankroll, customAnte, custom) {
+      function createFreshLive(bankroll, customAnte, customBonus, custom, useBonus) {
         const safeBankroll = Math.max(0, Math.round(Number(bankroll) || 0));
-        const maxAnte = floor5(safeBankroll / 3);
-        const defaultAnte = calcBaseAnte(safeBankroll);
-        let ante = defaultAnte;
-        if (custom && typeof customAnte === "number" && !isNaN(customAnte)) {
-          ante = maxAnte < 5 ? 0 : Math.max(5, Math.min(floor5(customAnte), maxAnte));
-        }
+        const bonusEnabled = typeof useBonus === "boolean" ? useBonus : true;
+        const stakes = custom
+          ? capAnteAndBonus(
+              (typeof customAnte === "number" && !isNaN(customAnte) && customAnte >= 5) ? customAnte : Math.max(5, floor5(safeBankroll * 0.025)),
+              safeBankroll,
+              bonusEnabled,
+              customBonus
+            )
+          : calcBaseStakes(safeBankroll, bonusEnabled);
+
         return {
           startBankroll: safeBankroll,
-          baseAnte: ante,
+          baseAnte: stakes.ante,
+          baseBonus: stakes.bonus,
           bankroll: safeBankroll,
-          ante: ante,
+          ante: stakes.ante,
+          bonus: stakes.bonus,
+          useBonus: bonusEnabled,
           wins: 0,
           maxWins: 0,
           hands: 0,
           folds: 0,
           smallWins: 0,
+          bonusSpent: 0,
+          bonusWon: 0,
+          bonusHits: [],
           stopped: false,
           custom: !!custom,
           history: []
@@ -1759,8 +2131,9 @@
           version: 3,
           startBankroll: START_BANKROLL,
           bankroll: START_BANKROLL,
+          useBonusDefault: true,
           sessions: [],
-          live: createFreshLive(START_BANKROLL, null, false)
+          live: createFreshLive(START_BANKROLL, null, null, false, true)
         };
       }
 
@@ -1769,6 +2142,10 @@
       let localAvailable = false;
       let finishReason = "manual";
       let editingSessionId = null;
+
+      // Bonus modal transient selection state
+      let selectedBonusId = "aa_straight";
+      let selectedBonusOutcome = "full_win";
 
       // Storage helpers
       function testLocalStorage() {
@@ -1829,12 +2206,25 @@
         const s = createDefaultState();
         s.startBankroll = typeof raw.startBankroll === "number" ? raw.startBankroll : START_BANKROLL;
         s.bankroll = typeof raw.bankroll === "number" ? raw.bankroll : START_BANKROLL;
+        s.useBonusDefault = typeof raw.useBonusDefault === "boolean" ? raw.useBonusDefault : true;
         s.sessions = Array.isArray(raw.sessions) ? raw.sessions : [];
         if (raw.live && typeof raw.live.bankroll === "number") {
-          s.live = Object.assign(createFreshLive(s.bankroll, null, false), raw.live);
+          const useB = typeof raw.live.useBonus === "boolean" ? raw.live.useBonus : s.useBonusDefault;
+          const fresh = createFreshLive(s.bankroll, null, null, false, useB);
+          s.live = Object.assign(fresh, raw.live);
+          s.live.useBonus = useB;
+          if (typeof raw.live.bonus !== "number") {
+            s.live.bonus = calcBonusForAnte(s.live.ante, s.live.bankroll, useB);
+          }
+          if (typeof raw.live.baseBonus !== "number") {
+            s.live.baseBonus = calcBonusForAnte(s.live.baseAnte, s.live.startBankroll, useB);
+          }
           if (!Array.isArray(s.live.history)) s.live.history = [];
+          if (!Array.isArray(s.live.bonusHits)) s.live.bonusHits = [];
+          if (typeof s.live.bonusSpent !== "number") s.live.bonusSpent = 0;
+          if (typeof s.live.bonusWon !== "number") s.live.bonusWon = 0;
         } else {
-          s.live = createFreshLive(s.bankroll, null, false);
+          s.live = createFreshLive(s.bankroll, null, null, false, s.useBonusDefault);
         }
         return s;
       }
@@ -1857,7 +2247,7 @@
           }
           if (carriedBankroll !== null && carriedBankroll !== START_BANKROLL) {
             state.bankroll = carriedBankroll;
-            state.live = createFreshLive(carriedBankroll, null, false);
+            state.live = createFreshLive(carriedBankroll, null, null, false, true);
             saveState();
             return true;
           }
@@ -1901,7 +2291,7 @@
         if (toastTimer) clearTimeout(toastTimer);
         toastTimer = setTimeout(function () {
           el.classList.remove("show");
-        }, 2300);
+        }, 2400);
       }
 
       const ICON_PENCIL = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>';
@@ -1919,6 +2309,16 @@
         const handsMeta = s.hands > 0
           ? (s.hands + (s.hands === 1 ? " hånd" : " hænder") + (s.maxWins > 0 ? " · " + s.maxWins + " i træk" : ""))
           : "Manuel registrering";
+        const hits = Array.isArray(s.bonusHits) ? s.bonusHits : [];
+        let bonusTagsHtml = "";
+        if (hits.length > 0) {
+          bonusTagsHtml = '<div class="history-bonus-tags">' +
+            hits.map(function (h) {
+              return '<span class="badge badge-purple">★ ' + escapeHTML(h.shortName || "Bonus") +
+                (h.mult ? (" " + h.mult + ":1") : "") + ' (' + fmtSignedEur(h.profit) + ')</span>';
+            }).join("") +
+          '</div>';
+        }
         return (
           '<div class="history-card">' +
             '<div class="history-top">' +
@@ -1936,6 +2336,7 @@
               '<span><strong>' + fmtEur(s.startBankroll) + '</strong> → <strong>' + fmtEur(s.endBankroll) + '</strong></span>' +
               '<span>' + handsMeta + '</span>' +
             '</div>' +
+            bonusTagsHtml +
             (s.note && s.note.trim() ? '<div class="history-note">' + escapeHTML(s.note.trim()).replace(/\n/g, "<br>") + '</div>' : "") +
           '</div>'
         );
@@ -1965,12 +2366,19 @@
 
         // Active Session (Live Calculator)
         const live = state.live;
-        const risk = live.ante * 3;
+        const bonusActive = !!live.useBonus && live.bonus > 0;
+        const activeBonus = bonusActive ? live.bonus : 0;
         const callAmt = live.ante * 2;
+        const totalRisk = live.ante * 3 + activeBonus;
+        const fullWinNet = live.ante * 3 - activeBonus;
+        const smallWinNet = live.ante - activeBonus;
+        const foldNet = -(live.ante + activeBonus);
+        const lostCallNet = -totalRisk;
+
         const delta = live.bankroll - live.startBankroll;
-        const ifWinBankroll = live.bankroll + risk;
-        const nextAnteAfterWin = computeNextPressAnte(live.ante, ifWinBankroll);
-        const ifLoseBankroll = Math.max(0, live.bankroll - risk);
+        const ifWinBankroll = live.bankroll + fullWinNet;
+        const nextPress = computeNextPressStakes(live.ante, ifWinBankroll, live.useBonus);
+        const ifLoseBankroll = Math.max(0, live.bankroll + lostCallNet);
         const loseDelta = ifLoseBankroll - live.startBankroll;
 
         document.getElementById("activeSessionTitle").textContent = "Session #" + nextNum;
@@ -1989,19 +2397,42 @@
 
         document.getElementById("sessionStatusMeta").textContent =
           "Hånd " + (live.hands + 1) + " · " + live.wins + (live.wins === 1 ? " fuld gevinst" : " fulde gevinster") + " i træk";
-        document.getElementById("sessionStartMeta").textContent =
-          "Start: " + fmtEur(live.startBankroll) + " · Grund-Ante " + fmtEur(live.baseAnte);
+        document.getElementById("sessionStartMeta").textContent = live.useBonus
+          ? ("Start: " + fmtEur(live.startBankroll) + " · Ante " + fmtEur(live.baseAnte) + " + Bonus " + fmtEur(live.baseBonus))
+          : ("Start: " + fmtEur(live.startBankroll) + " · Grund-Ante " + fmtEur(live.baseAnte));
 
-        document.getElementById("liveAnte").textContent = fmtEur(live.ante);
-        document.getElementById("liveCallRisk").textContent = "Call: " + fmtEur(callAmt) + " · Risiko: " + fmtEur(risk);
+        // AA Bonus Toggle Bar
+        const toggleBar = document.getElementById("bonusToggleBar");
+        const toggleCheckbox = document.getElementById("toggleUseBonus");
+        toggleCheckbox.checked = !!live.useBonus;
+        toggleBar.classList.toggle("is-off", !live.useBonus);
+        if (live.useBonus) {
+          document.getElementById("bonusToggleTitle").textContent =
+            "AA Bonus aktiv · " + fmtEur(activeBonus) + " pr. hånd";
+          document.getElementById("bonusToggleSub").textContent =
+            "Trækkes automatisk i beregneren · Brug knappen ved bonusgevinst";
+        } else {
+          document.getElementById("bonusToggleTitle").textContent = "AA Bonus slået fra";
+          document.getElementById("bonusToggleSub").textContent = "Kun hovedspil (laveste house edge · ~2,2%)";
+        }
+
+        // 4 Live Metric Boxes
+        document.getElementById("liveStakeLabel").textContent = bonusActive ? "Ante + AA Bonus" : "Næste Ante";
+        document.getElementById("liveStakeVal").innerHTML = bonusActive
+          ? (fmtEur(live.ante) + ' <span style="color: var(--ios-purple);">+ ' + fmtEur(activeBonus) + '</span>')
+          : fmtEur(live.ante);
+        document.getElementById("liveCallRisk").textContent = "Call: " + fmtEur(callAmt) + " · Risiko: " + fmtEur(totalRisk);
 
         document.getElementById("liveBankroll").textContent = fmtEur(live.bankroll);
         const deltaEl = document.getElementById("liveDelta");
         deltaEl.textContent = fmtSignedEur(delta) + " i denne session";
         deltaEl.style.color = delta > 0 ? "var(--ios-green)" : (delta < 0 ? "var(--ios-red)" : "var(--text-secondary)");
 
+        document.getElementById("liveWinLabel").textContent = bonusActive ? "Ved gevinst (uden bonus)" : "Ved fuld gevinst (+3×)";
         document.getElementById("liveIfWin").textContent = fmtEur(ifWinBankroll);
-        document.getElementById("liveNextPreview").textContent = "Næste Ante → " + fmtEur(nextAnteAfterWin);
+        document.getElementById("liveNextPreview").textContent = (live.useBonus && nextPress.bonus > 0)
+          ? ("Næste: " + fmtEur(nextPress.ante) + " + " + fmtEur(nextPress.bonus))
+          : ("Næste Ante → " + fmtEur(nextPress.ante));
 
         document.getElementById("liveIfLose").textContent = fmtEur(ifLoseBankroll);
         const loseBox = document.getElementById("liveLoseBox");
@@ -2026,15 +2457,36 @@
 
         // Reference strip
         document.getElementById("refTenPct").textContent = fmtEur(calcTenPctTarget(live.startBankroll));
-        document.getElementById("refBonus").textContent = fmtEur(calcBonus(live.startBankroll));
-        document.getElementById("refCap").textContent = fmtEur(floor5(live.bankroll / 3));
+        const bonusNet = (live.bonusWon || 0) - (live.bonusSpent || 0);
+        const bonusNetEl = document.getElementById("refBonusNet");
+        bonusNetEl.textContent = fmtSignedEur(bonusNet);
+        bonusNetEl.className = "ref-val " + (bonusNet > 0 ? "green" : (bonusNet < 0 ? "red" : "purple"));
+        document.getElementById("refCap").textContent = fmtEur(calcMaxAnte(live.bankroll, live.useBonus));
 
-        // Buttons & Stop banner
+        // Dynamic Action Buttons
         const disabled = !!live.stopped || live.ante <= 0;
-        document.getElementById("btnFullWin").disabled = disabled;
-        document.getElementById("btnSmallWin").disabled = disabled;
-        document.getElementById("btnFold").disabled = disabled;
-        document.getElementById("btnLostCall").disabled = disabled;
+        const btnFullWin = document.getElementById("btnFullWin");
+        const btnBonusWin = document.getElementById("btnBonusWin");
+        const btnSmallWin = document.getElementById("btnSmallWin");
+        const btnFold = document.getElementById("btnFold");
+        const btnLostCall = document.getElementById("btnLostCall");
+
+        btnFullWin.disabled = disabled;
+        btnFullWin.textContent = "Fuld gevinst (" + fmtSignedEur(fullWinNet) + " → +50% pres)";
+
+        btnBonusWin.style.display = live.useBonus ? "inline-flex" : "none";
+        btnBonusWin.disabled = disabled || activeBonus <= 0;
+        btnBonusWin.textContent = "★ Vandt AA Bonus! (" + fmtEur(activeBonus) + " → vælg hånd)";
+
+        btnSmallWin.disabled = disabled;
+        btnSmallWin.textContent = "Lille gevinst (" + fmtSignedEur(smallWinNet) + ")";
+
+        btnFold.disabled = disabled;
+        btnFold.textContent = "Fold (" + fmtSignedEur(foldNet) + ")";
+
+        btnLostCall.disabled = disabled;
+        btnLostCall.textContent = "Tabt call (" + fmtSignedEur(lostCallNet) + " → Stop)";
+
         document.getElementById("btnUndo").disabled = live.history.length === 0;
 
         const finishBtn = document.getElementById("btnFinishSession");
@@ -2045,27 +2497,38 @@
           ? ("Afslut & overfør " + fmtEur(live.bankroll))
           : "Afslut & overfør saldo";
 
+        // Stop Banner
         const stopBanner = document.getElementById("stopBanner");
         if (live.stopped) {
           stopBanner.classList.add("show");
+          const bHitCount = (live.bonusHits || []).length;
+          const bPart = bHitCount > 0 ? (", inkl. " + bHitCount + " bonus-hit") : "";
           document.getElementById("stopDesc").innerHTML =
             "Slutsaldo: <strong>" + fmtEur(live.bankroll) + "</strong> (" + fmtSignedEur(delta) + " efter " +
             live.hands + (live.hands === 1 ? " hånd" : " hænder") +
-            (live.maxWins > 0 ? ", " + live.maxWins + (live.maxWins === 1 ? " fuld gevinst" : " fulde gevinster") : "") + ").";
+            (live.maxWins > 0 ? ", " + live.maxWins + (live.maxWins === 1 ? " fuld gevinst" : " fulde gevinster") : "") + bPart + ").";
         } else {
           stopBanner.classList.remove("show");
         }
 
-        // 10-Hand Streak Ladder
+        // 10-Hand Streak Ladder (includes Bonus column when active)
         document.getElementById("ladderSummaryTitle").textContent =
           "Se 10-hånds stime-plan (fra " + fmtEur(live.startBankroll) + ")";
+        document.getElementById("ladderNote").textContent = live.useBonus
+          ? "Beregnet med AA Bonus-udgiften fratrukket i hver hånd (uden bonus-hits – rammer bonussen, springer saldoen ekstra op)."
+          : "Beregnet på rent hovedspil uden AA Bonus.";
+
+        document.getElementById("ladderHeadRow").innerHTML = live.useBonus
+          ? "<th>Hånd</th><th>Ante</th><th>Bonus</th><th>Ved gevinst</th><th>Ved tab</th>"
+          : "<th>Hånd</th><th>Ante</th><th>Ved gevinst</th><th>Ved tab (stop)</th>";
+
         let simBal = live.startBankroll;
         let simAnte = live.baseAnte;
+        let simBonus = live.useBonus ? live.baseBonus : 0;
         let rowsHtml = "";
         for (let h = 1; h <= 10; h++) {
-          const simRisk = simAnte * 3;
-          const winBal = simBal + simRisk;
-          const loseBal = Math.max(0, simBal - simRisk);
+          const winBal = simBal + (simAnte * 3 - simBonus);
+          const loseBal = Math.max(0, simBal - (simAnte * 3 + simBonus));
           const lDelta = loseBal - live.startBankroll;
           let rowClass = "";
           if (!live.stopped && h === live.wins + 1) rowClass = "current-step";
@@ -2075,11 +2538,14 @@
             '<tr class="' + rowClass + '">' +
               '<td>Hånd ' + h + '</td>' +
               '<td>' + fmtEur(simAnte) + '</td>' +
+              (live.useBonus ? '<td style="color: var(--ios-purple);">' + fmtEur(simBonus) + '</td>' : '') +
               '<td style="color: var(--ios-green); font-weight: 600;">' + fmtEur(winBal) + '</td>' +
               '<td style="' + loseColor + '">' + fmtEur(loseBal) + '</td>' +
             '</tr>';
           simBal = winBal;
-          simAnte = computeNextPressAnte(simAnte, simBal);
+          const nextSim = computeNextPressStakes(simAnte, simBal, live.useBonus);
+          simAnte = nextSim.ante;
+          simBonus = nextSim.bonus;
         }
         document.getElementById("ladderBody").innerHTML = rowsHtml;
 
@@ -2088,6 +2554,7 @@
         if (!setupBox.classList.contains("open")) {
           document.getElementById("setupStartInput").value = live.bankroll;
           document.getElementById("setupAnteInput").value = live.ante;
+          document.getElementById("setupBonusInput").value = live.bonus;
         }
 
         // Recent Sessions Preview (last 3)
@@ -2114,6 +2581,7 @@
         let bestStreak = 0;
         let peakBankroll = Math.max(state.startBankroll, bankroll);
         let totalHands = 0;
+        let totalBonusHits = 0;
 
         for (let i = 0; i < sessions.length; i++) {
           const s = sessions[i];
@@ -2123,6 +2591,7 @@
           if (s.maxWins > bestStreak) bestStreak = s.maxWins;
           if (s.endBankroll > peakBankroll) peakBankroll = s.endBankroll;
           totalHands += (s.hands || 0);
+          if (Array.isArray(s.bonusHits)) totalBonusHits += s.bonusHits.length;
         }
 
         document.getElementById("statSessions").textContent = String(sessions.length);
@@ -2135,6 +2604,8 @@
         document.getElementById("statRoi").textContent = pctFormatter.format(mult) + "× af " + fmtEur(state.startBankroll);
 
         document.getElementById("statBestStreak").textContent = bestStreak + " i træk";
+        document.getElementById("statBonusCount").textContent =
+          totalBonusHits + (totalBonusHits === 1 ? " bonus-gevinst" : " bonus-gevinster");
         document.getElementById("statPeak").textContent = fmtEur(peakBankroll);
         document.getElementById("statTotalHands").textContent = totalHands + (totalHands === 1 ? " hånd spillet" : " hænder spillet");
 
@@ -2179,44 +2650,85 @@
         renderSettingsView();
       }
 
-      // Live Session Actions
+      // Live Session Snapshots for Undo
       function pushLiveSnapshot() {
         const l = state.live;
         l.history.push({
           bankroll: l.bankroll,
           ante: l.ante,
+          bonus: l.bonus,
+          useBonus: l.useBonus,
           wins: l.wins,
           maxWins: l.maxWins,
           hands: l.hands,
           folds: l.folds,
           smallWins: l.smallWins,
+          bonusSpent: l.bonusSpent || 0,
+          bonusWon: l.bonusWon || 0,
+          bonusHits: (l.bonusHits || []).slice(),
           stopped: l.stopped
         });
         if (l.history.length > 80) l.history.shift();
       }
 
+      // AA Bonus Switch Listener
+      document.getElementById("toggleUseBonus").addEventListener("change", function (e) {
+        const enabled = !!e.target.checked;
+        state.useBonusDefault = enabled;
+        const l = state.live;
+        l.useBonus = enabled;
+        if (enabled) {
+          const capped = capAnteAndBonus(l.ante, l.bankroll, true, null);
+          l.ante = capped.ante;
+          l.bonus = capped.bonus;
+          if (l.hands === 0) {
+            l.baseAnte = capped.ante;
+            l.baseBonus = capped.bonus;
+          }
+        } else {
+          l.bonus = 0;
+          if (l.hands === 0) {
+            l.baseBonus = 0;
+          }
+        }
+        saveState();
+        renderSessionView();
+        showToast(enabled ? ("AA Bonus slået til (" + fmtEur(l.bonus) + ")") : "AA Bonus slået fra");
+      });
+
+      // Live Standard Hand Actions (automatically subtract bonus bet when active!)
       document.getElementById("btnFullWin").addEventListener("click", function () {
         const l = state.live;
         if (l.stopped || l.ante <= 0) return;
         pushLiveSnapshot();
-        l.bankroll += l.ante * 3;
+        const bCost = l.useBonus ? l.bonus : 0;
+        l.bankroll += (l.ante * 3 - bCost);
+        l.bonusSpent = (l.bonusSpent || 0) + bCost;
         l.wins += 1;
         if (l.wins > l.maxWins) l.maxWins = l.wins;
         l.hands += 1;
-        l.ante = computeNextPressAnte(l.ante, l.bankroll);
+        const next = computeNextPressStakes(l.ante, l.bankroll, l.useBonus);
+        l.ante = next.ante;
+        l.bonus = next.bonus;
         saveState();
         renderSessionView();
-        showToast("Fuld gevinst! Næste Ante: " + fmtEur(l.ante));
+        showToast(l.useBonus
+          ? ("Fuld gevinst! Næste: " + fmtEur(l.ante) + " + " + fmtEur(l.bonus))
+          : ("Fuld gevinst! Næste Ante: " + fmtEur(l.ante)));
       });
 
       document.getElementById("btnSmallWin").addEventListener("click", function () {
         const l = state.live;
         if (l.stopped || l.ante <= 0) return;
         pushLiveSnapshot();
-        l.bankroll += l.ante;
+        const bCost = l.useBonus ? l.bonus : 0;
+        l.bankroll = Math.max(0, l.bankroll + (l.ante - bCost));
+        l.bonusSpent = (l.bonusSpent || 0) + bCost;
         l.smallWins += 1;
         l.hands += 1;
-        l.ante = capAnteToBankroll(l.ante, l.bankroll);
+        const next = capAnteAndBonus(l.ante, l.bankroll, l.useBonus, l.useBonus ? l.bonus : null);
+        l.ante = next.ante;
+        l.bonus = next.bonus;
         saveState();
         renderSessionView();
         showToast("Lille gevinst – hold Ante på " + fmtEur(l.ante));
@@ -2226,22 +2738,29 @@
         const l = state.live;
         if (l.stopped || l.ante <= 0) return;
         pushLiveSnapshot();
-        l.bankroll = Math.max(0, l.bankroll - l.ante);
+        const bCost = l.useBonus ? l.bonus : 0;
+        l.bankroll = Math.max(0, l.bankroll - (l.ante + bCost));
+        l.bonusSpent = (l.bonusSpent || 0) + bCost;
         l.folds += 1;
         l.hands += 1;
-        const capped = capAnteToBankroll(l.ante, l.bankroll);
-        const wasCapped = capped < l.ante;
-        l.ante = capped;
+        const prevAnte = l.ante;
+        const next = capAnteAndBonus(l.ante, l.bankroll, l.useBonus, l.useBonus ? l.bonus : null);
+        l.ante = next.ante;
+        l.bonus = next.bonus;
         saveState();
         renderSessionView();
-        showToast(wasCapped ? ("Fold – Ante sænket til 1/3-loft (" + fmtEur(l.ante) + ")") : ("Fold – hold Ante på " + fmtEur(l.ante)));
+        showToast(next.ante < prevAnte
+          ? ("Fold – indsats sænket til loft (" + fmtEur(l.ante) + ")")
+          : ("Fold (" + fmtSignedEur(-(prevAnte + bCost)) + ") – hold Ante"));
       });
 
       document.getElementById("btnLostCall").addEventListener("click", function () {
         const l = state.live;
         if (l.stopped || l.ante <= 0) return;
         pushLiveSnapshot();
-        l.bankroll = Math.max(0, l.bankroll - l.ante * 3);
+        const bCost = l.useBonus ? l.bonus : 0;
+        l.bankroll = Math.max(0, l.bankroll - (l.ante * 3 + bCost));
+        l.bonusSpent = (l.bonusSpent || 0) + bCost;
         l.hands += 1;
         l.stopped = true;
         saveState();
@@ -2249,17 +2768,221 @@
         showToast("Tabt call – stop for i dag");
       });
 
+      // BONUS WIN MODAL LOGIC
+      function getSelectedBonusObj() {
+        return BONUS_HANDS.find(function (b) { return b.id === selectedBonusId; }) || BONUS_HANDS[0];
+      }
+
+      function computeBonusModalPreview() {
+        const l = state.live;
+        const bStake = l.bonus;
+        const bObj = getSelectedBonusObj();
+        let bonusProfit = 0;
+        let bonusLabel = "";
+        if (bObj.id === "custom") {
+          const rawCustom = Number(document.getElementById("customBonusInput").value);
+          bonusProfit = (!isNaN(rawCustom) && rawCustom > 0) ? Math.round(rawCustom) : 0;
+          bonusLabel = "AA Bonus (brugerdefineret)";
+        } else {
+          bonusProfit = bStake * bObj.mult;
+          bonusLabel = "AA Bonus · " + bObj.shortName + " (" + bObj.mult + ":1 af " + fmtEur(bStake) + ")";
+        }
+
+        const anteMult = Number(document.getElementById("bonusAnteMultSelect").value) || 1;
+        let mainNet = 0;
+        let mainLabel = "";
+        if (selectedBonusOutcome === "full_win") {
+          mainNet = l.ante * anteMult + l.ante * 2;
+          mainLabel = anteMult > 1
+            ? ("Hovedhånd (Ante " + anteMult + ":1 + Call 1:1)")
+            : "Hovedhånd (Fuld gevinst +3×)";
+        } else if (selectedBonusOutcome === "small_win") {
+          mainNet = l.ante * anteMult;
+          mainLabel = anteMult > 1
+            ? ("Hovedhånd (Ante " + anteMult + ":1 · Call push)")
+            : "Hovedhånd (Lille gevinst +1×)";
+        } else if (selectedBonusOutcome === "push") {
+          mainNet = 0;
+          mainLabel = "Hovedhånd (Push / uafgjort)";
+        } else {
+          mainNet = -(l.ante * 3);
+          mainLabel = "Hovedhånd (Tabt call -3× → Stop)";
+        }
+
+        const totalNet = bonusProfit + mainNet;
+        const nextBankroll = Math.max(0, l.bankroll + totalNet);
+        let nextStakes = null;
+        if (selectedBonusOutcome === "full_win") {
+          nextStakes = computeNextPressStakes(l.ante, nextBankroll, l.useBonus);
+        } else {
+          nextStakes = capAnteAndBonus(l.ante, nextBankroll, l.useBonus, l.useBonus ? l.bonus : null);
+        }
+
+        return {
+          bObj: bObj,
+          bonusProfit: bonusProfit,
+          bonusLabel: bonusLabel,
+          mainNet: mainNet,
+          mainLabel: mainLabel,
+          totalNet: totalNet,
+          nextBankroll: nextBankroll,
+          nextStakes: nextStakes
+        };
+      }
+
+      function renderBonusModal() {
+        const l = state.live;
+        const bStake = l.bonus;
+        const grid = document.getElementById("bonusOptionsGrid");
+
+        grid.innerHTML = BONUS_HANDS.map(function (b) {
+          const isSel = b.id === selectedBonusId;
+          const multTxt = b.id === "custom" ? "Egen" : (b.mult + ":1");
+          const amtTxt = b.id === "custom" ? "Indtast €" : fmtSignedEur(bStake * b.mult);
+          return (
+            '<button type="button" class="bonus-opt ' + (isSel ? "selected" : "") + '" data-bonus-id="' + b.id + '">' +
+              '<div class="bonus-opt-top">' +
+                '<span class="bonus-opt-mult">' + multTxt + '</span>' +
+                '<span class="bonus-opt-amt">' + amtTxt + '</span>' +
+              '</div>' +
+              '<div class="bonus-opt-name">' + b.name + '</div>' +
+            '</button>'
+          );
+        }).join("");
+
+        document.getElementById("customBonusWrap").style.display = selectedBonusId === "custom" ? "block" : "none";
+
+        document.querySelectorAll("#bonusMainOutcomeSeg .seg-btn").forEach(function (btn) {
+          btn.classList.toggle("active", btn.getAttribute("data-outcome") === selectedBonusOutcome);
+        });
+
+        const showAnteMult = selectedBonusOutcome === "full_win" || selectedBonusOutcome === "small_win";
+        document.getElementById("anteMultField").style.display = showAnteMult ? "block" : "none";
+
+        const calc = computeBonusModalPreview();
+        document.getElementById("bonusCalcBonusLabel").textContent = calc.bonusLabel;
+        document.getElementById("bonusCalcBonusVal").textContent = fmtSignedEur(calc.bonusProfit);
+        document.getElementById("bonusCalcMainLabel").textContent = calc.mainLabel;
+        const mainValEl = document.getElementById("bonusCalcMainVal");
+        mainValEl.textContent = fmtSignedEur(calc.mainNet);
+        mainValEl.style.color = calc.mainNet > 0 ? "var(--ios-green)" : (calc.mainNet < 0 ? "var(--ios-red)" : "var(--text-secondary)");
+
+        const totEl = document.getElementById("bonusCalcTotalVal");
+        totEl.textContent = fmtSignedEur(calc.totalNet);
+        totEl.style.color = calc.totalNet >= 0 ? "var(--ios-green)" : "var(--ios-red)";
+
+        document.getElementById("bonusCalcNextSaldo").textContent = "Ny saldo: " + fmtEur(calc.nextBankroll);
+        document.getElementById("bonusCalcNextStake").textContent = selectedBonusOutcome === "lost_call"
+          ? "Session stoppes (tabt call)"
+          : ("Næste: " + fmtEur(calc.nextStakes.ante) + (l.useBonus ? (" + " + fmtEur(calc.nextStakes.bonus)) : ""));
+
+        document.getElementById("confirmBonusBtn").textContent =
+          "Gem bonus-hånd (" + fmtSignedEur(calc.totalNet) + ")";
+      }
+
+      function openBonusModal() {
+        const l = state.live;
+        if (l.stopped || !l.useBonus || l.bonus <= 0) return;
+        selectedBonusId = "aa_straight";
+        selectedBonusOutcome = "full_win";
+        document.getElementById("bonusAnteMultSelect").value = "1";
+        document.getElementById("customBonusInput").value = "";
+        document.getElementById("bonusModalTitle").textContent = "★ Vandt AA Bonus (" + fmtEur(l.bonus) + ")";
+        renderBonusModal();
+        const modal = document.getElementById("bonusModal");
+        modal.classList.add("open");
+        modal.setAttribute("aria-hidden", "false");
+      }
+
+      function closeBonusModal() {
+        const modal = document.getElementById("bonusModal");
+        modal.classList.remove("open");
+        modal.setAttribute("aria-hidden", "true");
+      }
+
+      document.getElementById("btnBonusWin").addEventListener("click", openBonusModal);
+      document.getElementById("closeBonusModalBtn").addEventListener("click", closeBonusModal);
+      document.getElementById("cancelBonusBtn").addEventListener("click", closeBonusModal);
+      document.getElementById("bonusModal").addEventListener("click", function (e) {
+        if (e.target === this) closeBonusModal();
+      });
+
+      document.getElementById("bonusOptionsGrid").addEventListener("click", function (e) {
+        const btn = e.target.closest("[data-bonus-id]");
+        if (!btn) return;
+        selectedBonusId = btn.getAttribute("data-bonus-id");
+        const bObj = getSelectedBonusObj();
+        document.getElementById("bonusAnteMultSelect").value = String(bObj.defaultAnteMult || 1);
+        renderBonusModal();
+      });
+
+      document.getElementById("bonusMainOutcomeSeg").addEventListener("click", function (e) {
+        const btn = e.target.closest("[data-outcome]");
+        if (!btn) return;
+        selectedBonusOutcome = btn.getAttribute("data-outcome");
+        renderBonusModal();
+      });
+
+      document.getElementById("bonusAnteMultSelect").addEventListener("change", renderBonusModal);
+      document.getElementById("customBonusInput").addEventListener("input", renderBonusModal);
+
+      document.getElementById("confirmBonusBtn").addEventListener("click", function () {
+        const calc = computeBonusModalPreview();
+        if (selectedBonusId === "custom" && calc.bonusProfit <= 0) {
+          showToast("Indtast din bonusgevinst i €");
+          return;
+        }
+        const l = state.live;
+        pushLiveSnapshot();
+        l.bankroll = calc.nextBankroll;
+        l.bonusWon = (l.bonusWon || 0) + calc.bonusProfit;
+        l.bonusHits = (l.bonusHits || []).concat([{
+          id: calc.bObj.id,
+          shortName: calc.bObj.shortName,
+          mult: calc.bObj.mult,
+          profit: calc.bonusProfit
+        }]);
+        l.hands += 1;
+
+        if (selectedBonusOutcome === "full_win") {
+          l.wins += 1;
+          if (l.wins > l.maxWins) l.maxWins = l.wins;
+          l.ante = calc.nextStakes.ante;
+          l.bonus = calc.nextStakes.bonus;
+        } else if (selectedBonusOutcome === "small_win") {
+          l.smallWins += 1;
+          l.ante = calc.nextStakes.ante;
+          l.bonus = calc.nextStakes.bonus;
+        } else if (selectedBonusOutcome === "push") {
+          l.ante = calc.nextStakes.ante;
+          l.bonus = calc.nextStakes.bonus;
+        } else {
+          l.stopped = true;
+        }
+
+        saveState();
+        closeBonusModal();
+        renderSessionView();
+        showToast("★ " + calc.bObj.shortName + " gemt (" + fmtSignedEur(calc.totalNet) + ")!");
+      });
+
+      // Undo
       function undoLastHand() {
         const l = state.live;
         if (!l.history.length) return;
         const prev = l.history.pop();
         l.bankroll = prev.bankroll;
         l.ante = prev.ante;
+        l.bonus = prev.bonus;
+        l.useBonus = prev.useBonus;
         l.wins = prev.wins;
         l.maxWins = prev.maxWins;
         l.hands = prev.hands;
         l.folds = prev.folds;
         l.smallWins = prev.smallWins;
+        l.bonusSpent = prev.bonusSpent;
+        l.bonusWon = prev.bonusWon;
+        l.bonusHits = prev.bonusHits;
         l.stopped = prev.stopped;
         saveState();
         renderSessionView();
@@ -2270,7 +2993,7 @@
       document.getElementById("undoFromStopBtn").addEventListener("click", undoLastHand);
 
       document.getElementById("resetLiveBtn").addEventListener("click", function () {
-        state.live = createFreshLive(state.bankroll, null, false);
+        state.live = createFreshLive(state.bankroll, null, null, false, state.useBonusDefault);
         saveState();
         renderSessionView();
         showToast("Session nulstillet til " + fmtEur(state.bankroll));
@@ -2282,6 +3005,7 @@
         if (opening) {
           document.getElementById("setupStartInput").value = state.live.bankroll;
           document.getElementById("setupAnteInput").value = state.live.ante;
+          document.getElementById("setupBonusInput").value = state.live.bonus;
         }
         box.classList.toggle("open");
       });
@@ -2289,11 +3013,14 @@
       document.getElementById("applySetupBtn").addEventListener("click", function () {
         const sVal = Number(document.getElementById("setupStartInput").value);
         const aVal = Number(document.getElementById("setupAnteInput").value);
+        const bVal = Number(document.getElementById("setupBonusInput").value);
         if (isNaN(sVal) || sVal < 15) {
           showToast("Indtast en gyldig saldo (min. 15 €)");
           return;
         }
-        state.live = createFreshLive(sVal, aVal >= 5 ? aVal : calcBaseAnte(sVal), true);
+        const useB = bVal >= 5;
+        state.useBonusDefault = useB;
+        state.live = createFreshLive(sVal, aVal >= 5 ? aVal : null, useB ? bVal : 0, true, useB);
         saveState();
         document.getElementById("sessionSetupBox").classList.remove("open");
         renderSessionView();
@@ -2301,7 +3028,7 @@
       });
 
       document.getElementById("syncBankrollBtn").addEventListener("click", function () {
-        state.live = createFreshLive(state.bankroll, null, false);
+        state.live = createFreshLive(state.bankroll, null, null, false, state.useBonusDefault);
         saveState();
         document.getElementById("sessionSetupBox").classList.remove("open");
         renderSessionView();
@@ -2316,9 +3043,10 @@
           hintEl.textContent = "Indtast gyldig slutsaldo";
           return;
         }
-        const nextAnte = calcBaseAnte(val);
-        const nextBonus = calcBonus(val);
-        hintEl.textContent = "Næste session: Grund-Ante " + fmtEur(nextAnte) + " · Bonus " + fmtEur(nextBonus);
+        const nextStakes = calcBaseStakes(val, state.useBonusDefault);
+        hintEl.textContent = state.useBonusDefault
+          ? ("Næste session: Ante " + fmtEur(nextStakes.ante) + " · Bonus " + fmtEur(nextStakes.bonus))
+          : ("Næste session: Grund-Ante " + fmtEur(nextStakes.ante));
       }
 
       function openFinishModal(reason) {
@@ -2343,6 +3071,13 @@
           defaultNote = "Cash-out efter " + hTxt + (l.maxWins > 0 ? " (" + l.maxWins + " fulde gevinster)" : "");
         } else {
           defaultNote = "Stoppet manuelt efter " + hTxt + (l.folds > 0 ? " (" + l.folds + " fold)" : "");
+        }
+        const hits = l.bonusHits || [];
+        if (hits.length > 0) {
+          const hitText = hits.map(function (h) {
+            return h.shortName + (h.mult ? (" " + h.mult + ":1") : "") + " (" + fmtSignedEur(h.profit) + ")";
+          }).join(", ");
+          defaultNote += " · Bonus: " + hitText;
         }
         document.getElementById("finishNoteInput").value = defaultNote;
 
@@ -2393,13 +3128,16 @@
           hands: l.hands,
           maxWins: l.maxWins,
           folds: l.folds,
+          bonusSpent: l.bonusSpent || 0,
+          bonusWon: l.bonusWon || 0,
+          bonusHits: (l.bonusHits || []).slice(),
           reason: finishReason,
           note: document.getElementById("finishNoteInput").value.trim()
         };
 
         state.sessions.push(newSession);
         state.bankroll = Math.round(endVal);
-        state.live = createFreshLive(state.bankroll, null, false);
+        state.live = createFreshLive(state.bankroll, null, null, false, state.useBonusDefault);
         saveState();
         closeFinishModal();
         renderAll();
@@ -2453,11 +3191,10 @@
         state.sessions[idx].endBankroll = Math.round(val);
         state.sessions[idx].note = document.getElementById("editSessionNoteInput").value.trim();
 
-        // If latest session was edited, sync bankroll & idle live calculator
         if (idx === state.sessions.length - 1) {
           state.bankroll = Math.round(val);
           if (state.live.hands === 0) {
-            state.live = createFreshLive(state.bankroll, null, false);
+            state.live = createFreshLive(state.bankroll, null, null, false, state.useBonusDefault);
           }
         }
         saveState();
@@ -2472,7 +3209,6 @@
         if (idx === -1) return;
         const wasLast = idx === state.sessions.length - 1;
         state.sessions.splice(idx, 1);
-        // Renumber remaining sessions cleanly
         for (let i = 0; i < state.sessions.length; i++) {
           state.sessions[i].number = i + 1;
         }
@@ -2481,7 +3217,7 @@
             ? state.sessions[state.sessions.length - 1].endBankroll
             : state.startBankroll;
           if (state.live.hands === 0) {
-            state.live = createFreshLive(state.bankroll, null, false);
+            state.live = createFreshLive(state.bankroll, null, null, false, state.useBonusDefault);
           }
         }
         saveState();
@@ -2509,11 +3245,14 @@
             hands: 0,
             maxWins: 0,
             folds: 0,
+            bonusSpent: 0,
+            bonusWon: 0,
+            bonusHits: [],
             reason: "adjustment",
             note: "Manuel justering af bankroll"
           });
           state.bankroll = rounded;
-          state.live = createFreshLive(state.bankroll, null, false);
+          state.live = createFreshLive(state.bankroll, null, null, false, state.useBonusDefault);
           saveState();
           renderAll();
           showToast("Bankroll opdateret til " + fmtEur(rounded));
